@@ -138,3 +138,48 @@ class DocumentPage(Base):
     page_number: Mapped[int] = mapped_column(Integer)
     extracted_text: Mapped[str] = mapped_column(Text)
     extraction_status: Mapped[str] = mapped_column(String(16), default="ok")
+
+
+TASKS = ("document_analysis", "embedding", "rag_answer", "course_generation",
+         "exercise_generation", "verification", "flashcard_generation")
+
+
+class AIProvider(Base):
+    __tablename__ = "ai_providers"
+    __table_args__ = (UniqueConstraint("user_id", "provider", name="uq_ai_provider"),)
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(UserFK(), index=True)
+    provider: Mapped[str] = mapped_column(String(16))
+    encrypted_api_key: Mapped[str | None] = mapped_column(Text)  # None for Ollama
+    key_nonce: Mapped[str | None] = mapped_column(String(32))
+    key_version: Mapped[int | None] = mapped_column(Integer)
+    key_last4: Mapped[str | None] = mapped_column(String(4))
+    default_model: Mapped[str | None] = mapped_column(String(128))
+    is_active: Mapped[bool] = mapped_column(default=True)
+    consented_at: Mapped[datetime | None] = mapped_column(TS)  # document content may leave DOCUAI
+    created_at: Mapped[datetime] = mapped_column(TS, default=now)
+
+
+class AITaskRoute(Base):
+    __tablename__ = "ai_task_routes"
+    __table_args__ = (UniqueConstraint("user_id", "task_type", name="uq_ai_route"),)
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(UserFK(), index=True)
+    task_type: Mapped[str] = mapped_column(String(32))
+    provider_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("ai_providers.id", ondelete="CASCADE"))
+    model: Mapped[str] = mapped_column(String(128))
+
+
+class AIUsageLog(Base):
+    """Never holds document content or prompts (spec §7.1)."""
+    __tablename__ = "ai_usage_logs"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(UserFK(), index=True)
+    provider: Mapped[str] = mapped_column(String(16))
+    model: Mapped[str] = mapped_column(String(128))
+    task_type: Mapped[str] = mapped_column(String(32))
+    input_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    output_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    estimated_cost: Mapped[float | None] = mapped_column()
+    status: Mapped[str] = mapped_column(String(32))
+    created_at: Mapped[datetime] = mapped_column(TS, default=now, index=True)

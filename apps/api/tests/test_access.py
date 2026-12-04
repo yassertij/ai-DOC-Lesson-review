@@ -1,10 +1,12 @@
 """Cross-account and permission tests (spec §11.1, §13.2). Every private route is listed here."""
 import uuid
 
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import update
 
+from app.ai import gateway
 from app.db import SessionLocal
 from app.main import app
 from app.models import User
@@ -42,7 +44,8 @@ PUBLIC = {"/api/v1/health", "/api/v1/docs", "/api/v1/openapi.json", "/docs/oauth
 
 
 def fill(path: str, ids: dict[str, str] | None = None) -> str:
-    for k in ("session_id", "doc_id", "folder_id"):
+    path = path.replace("{task_type}", "rag_answer")
+    for k in ("session_id", "doc_id", "folder_id", "provider_id"):
         path = path.replace("{" + k + "}", (ids or {}).get(k, X))
     return path
 

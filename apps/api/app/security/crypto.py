@@ -55,3 +55,15 @@ def unsign(token: str) -> str | None:
     except ValueError:
         pass
     return None
+
+
+def encrypt_secret(secret: str, aad: str) -> tuple[str, str, int]:
+    """API keys (spec §11.2). aad binds the ciphertext to its row so it cannot be swapped."""
+    nonce = os.urandom(12)
+    ct = AESGCM(_master()).encrypt(nonce, secret.encode(), aad.encode())
+    return base64.b64encode(ct).decode(), base64.b64encode(nonce).decode(), settings.master_key_version
+
+
+def decrypt_secret(ct_b64: str, nonce_b64: str, aad: str) -> str:
+    return AESGCM(_master()).decrypt(base64.b64decode(nonce_b64), base64.b64decode(ct_b64),
+                                     aad.encode()).decode()

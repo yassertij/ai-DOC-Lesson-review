@@ -3,8 +3,8 @@
   "configurations": [
     {
       "name": "api",
-      "runtimeExecutable": "C:\\docrev\\apps\\api\\.venv\\Scripts\\python.exe",
-      "runtimeArgs": ["-m", "uvicorn", "app.main:app", "--app-dir", "C:\\docrev\\apps\\api", "--port", "8000"],
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-Command", "$env:MASTER_KEY = ((Get-Content C:\\docrev\\.env | Select-String '^MASTER_KEY=') -replace '^MASTER_KEY=',''); & C:\\docrev\\apps\\api\\.venv\\Scripts\\python.exe -m uvicorn app.main:app --app-dir C:\\docrev\\apps\\api --port 8000"],
       "port": 8000
     },
     {

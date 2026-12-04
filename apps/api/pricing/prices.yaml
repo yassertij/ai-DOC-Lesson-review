@@ -1,0 +1,20 @@
+# Indicative API prices in USD per million tokens (spec §4.10). Shown as "estimation indicative".
+# shortcut: figures copied from provider pricing pages without a recent check; re-verify before release
+# and bump `version`. A model missing here gets no cost estimate (shown as unknown), never a guess.
+version: "2026-12-04-unverified"
+openai:
+  gpt-4o-mini: {input: 0.15, output: 0.60}
+  gpt-4o: {input: 2.50, output: 10.00}
+  text-embedding-3-small: {input: 0.02, output: 0}
+  text-embedding-3-large: {input: 0.13, output: 0}
+anthropic:
+  claude-3-5-haiku-latest: {input: 0.80, output: 4.00}
+  claude-sonnet-4-0: {input: 3.00, output: 15.00}
+google:
+  gemini-2.0-flash: {input: 0.10, output: 0.40}
+groq:
+  llama-3.1-8b-instant: {input: 0.05, output: 0.08}
+mistral:
+  mistral-small-latest: {input: 0.20, output: 0.60}
+  mistral-embed: {input: 0.10, output: 0}
+ollama: {}  # local: no API cost

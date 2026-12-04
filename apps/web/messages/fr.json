@@ -1,19 +1,117 @@
 {
-  "home": { "title": "DOCUAI", "tagline": "Vos documents, transformés en connaissances maîtrisées.", "login": "Se connecter", "register": "Créer un compte" },
-  "auth": {
-    "email": "Adresse e-mail", "password": "Mot de passe", "passwordHint": "12 caractères minimum.", "name": "Nom complet",
-    "login": "Se connecter", "register": "Créer un compte", "forgot": "Mot de passe oublié ?", "sendLink": "Envoyer le lien",
-    "newPassword": "Nouveau mot de passe", "save": "Enregistrer",
-    "checkEmail": "Si l'adresse est valide, un e-mail vient d'être envoyé.",
-    "verified": "Adresse vérifiée. Vous pouvez vous connecter.", "resetDone": "Mot de passe modifié. Toutes vos sessions ont été fermées.",
-    "errors": { "401": "E-mail ou mot de passe incorrect.", "423": "Compte verrouillé 15 minutes après 5 échecs.", "429": "Trop de tentatives. Réessayez dans une minute.", "400": "Lien invalide ou expiré.", "422": "Vérifiez les champs.", "default": "Une erreur est survenue." }
+  "home": {
+    "title": "DOCUAI",
+    "tagline": "Vos documents, transformés en connaissances maîtrisées.",
+    "login": "Se connecter",
+    "register": "Créer un compte"
   },
-  "dash": { "hello": "Bonjour", "unverified": "Vérifiez votre adresse e-mail pour activer les fonctions IA.", "sessions": "Sessions actives", "current": "cet appareil", "revoke": "Révoquer", "logoutAll": "Déconnecter tous les appareils", "logout": "Se déconnecter", "documents": "Mes documents", "back": "Tableau de bord" },
+  "auth": {
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "passwordHint": "12 caractères minimum.",
+    "name": "Nom complet",
+    "login": "Se connecter",
+    "register": "Créer un compte",
+    "forgot": "Mot de passe oublié ?",
+    "sendLink": "Envoyer le lien",
+    "newPassword": "Nouveau mot de passe",
+    "save": "Enregistrer",
+    "checkEmail": "Si l'adresse est valide, un e-mail vient d'être envoyé.",
+    "verified": "Adresse vérifiée. Vous pouvez vous connecter.",
+    "resetDone": "Mot de passe modifié. Toutes vos sessions ont été fermées.",
+    "errors": {
+      "401": "E-mail ou mot de passe incorrect.",
+      "423": "Compte verrouillé 15 minutes après 5 échecs.",
+      "429": "Trop de tentatives. Réessayez dans une minute.",
+      "400": "Lien invalide ou expiré.",
+      "422": "Vérifiez les champs.",
+      "default": "Une erreur est survenue."
+    }
+  },
+  "dash": {
+    "hello": "Bonjour",
+    "unverified": "Vérifiez votre adresse e-mail pour activer les fonctions IA.",
+    "sessions": "Sessions actives",
+    "current": "cet appareil",
+    "revoke": "Révoquer",
+    "logoutAll": "Déconnecter tous les appareils",
+    "logout": "Se déconnecter",
+    "documents": "Mes documents",
+    "back": "Tableau de bord",
+    "ai": "Fournisseurs d'IA"
+  },
   "docs": {
-    "title": "Mes documents", "drop": "Glissez vos fichiers ici ou choisissez-les", "limits": "PDF ou DOCX, 25 Mo maximum par fichier.",
-    "empty": "Aucun document pour l'instant.", "download": "Télécharger", "delete": "Supprimer", "confirmDelete": "Supprimer « {name} » et toutes ses versions ? Cette action est définitive.",
-    "page": "Page", "noPages": "Aucun texte extrait pour l'instant.",
-    "status": { "uploaded": "En attente", "scanning": "Vérification", "extracting": "Extraction", "extracted": "Prêt" },
-    "errors": { "PASSWORD_PROTECTED": "Protégé par mot de passe", "CORRUPTED": "Fichier endommagé", "OCR_DISABLED": "PDF scanné : OCR désactivé", "UNSUPPORTED_TYPE": "Format non pris en charge (PDF ou DOCX)", "ARCHIVE_TOO_LARGE": "Archive trop volumineuse ou suspecte", "TOO_MANY_PAGES": "Plus de 500 pages", "EMPTY_DOCUMENT": "Document vide", "INTERNAL_ERROR": "Erreur de traitement", "default": "Échec de l'import" }
+    "title": "Mes documents",
+    "drop": "Glissez vos fichiers ici ou choisissez-les",
+    "limits": "PDF ou DOCX, 25 Mo maximum par fichier.",
+    "empty": "Aucun document pour l'instant.",
+    "download": "Télécharger",
+    "delete": "Supprimer",
+    "confirmDelete": "Supprimer « {name} » et toutes ses versions ? Cette action est définitive.",
+    "page": "Page",
+    "noPages": "Aucun texte extrait pour l'instant.",
+    "status": {
+      "uploaded": "En attente",
+      "scanning": "Vérification",
+      "extracting": "Extraction",
+      "extracted": "Prêt"
+    },
+    "errors": {
+      "PASSWORD_PROTECTED": "Protégé par mot de passe",
+      "CORRUPTED": "Fichier endommagé",
+      "OCR_DISABLED": "PDF scanné : OCR désactivé",
+      "UNSUPPORTED_TYPE": "Format non pris en charge (PDF ou DOCX)",
+      "ARCHIVE_TOO_LARGE": "Archive trop volumineuse ou suspecte",
+      "TOO_MANY_PAGES": "Plus de 500 pages",
+      "EMPTY_DOCUMENT": "Document vide",
+      "INTERNAL_ERROR": "Erreur de traitement",
+      "default": "Échec de l'import"
+    }
+  },
+  "ai": {
+    "title": "Fournisseurs d'IA",
+    "byok": "Vos clés sont chiffrées sur le serveur et ne sont jamais réaffichées. DOCUAI ne paie aucun appel : la facturation se fait chez votre fournisseur. Un abonnement ChatGPT ou Claude ne remplace pas une clé API.",
+    "providers": "Clés configurées",
+    "none": "Aucun fournisseur configuré.",
+    "provider": "Fournisseur",
+    "key": "Clé API",
+    "add": "Ajouter et tester",
+    "added": "Clé vérifiée et enregistrée.",
+    "test": "Tester",
+    "testOk": "Connexion réussie.",
+    "delete": "Supprimer",
+    "confirmDelete": "Supprimer la clé {name} ? Les tâches qui l'utilisent n'auront plus de fournisseur.",
+    "consent": "Autoriser l'envoi du contenu de mes documents",
+    "consentConfirm": "Le contenu de vos documents quittera DOCUAI et sera envoyé à {name}. Confirmer ?",
+    "routes": "Fournisseur par tâche",
+    "noFallback": "Si le fournisseur choisi échoue, la tâche s'arrête : DOCUAI ne bascule jamais vers un autre fournisseur.",
+    "model": "Modèle",
+    "save": "Enregistrer",
+    "saved": "Enregistré.",
+    "usage": "Consommation (30 jours)",
+    "indicative": "Estimation indicative",
+    "noUsage": "Aucun appel pour l'instant.",
+    "unknownCost": "Prix inconnu",
+    "tasks": {
+      "document_analysis": "Analyse de documents",
+      "embedding": "Embeddings",
+      "rag_answer": "Réponses aux questions",
+      "course_generation": "Génération de cours",
+      "exercise_generation": "Génération d'exercices",
+      "verification": "Vérification",
+      "flashcard_generation": "Flashcards"
+    },
+    "errors": {
+      "INVALID_KEY": "Clé refusée par le fournisseur.",
+      "KEY_REQUIRED": "Saisissez une clé.",
+      "UNAVAILABLE": "Fournisseur indisponible sur ce serveur.",
+      "UNREACHABLE": "Fournisseur injoignable.",
+      "TIMEOUT": "Le fournisseur ne répond pas.",
+      "RATE_LIMITED": "Limite de débit atteinte, réessayez plus tard.",
+      "PROVIDER_ERROR": "Erreur du fournisseur.",
+      "NO_EMBEDDINGS": "Ce fournisseur ne propose pas d'embeddings.",
+      "MODEL_NOT_FOUND": "Modèle introuvable.",
+      "default": "Échec de l'opération."
+    }
   }
 }

@@ -34,6 +34,9 @@ class Settings(BaseSettings):
     download_url_seconds: int = 300
     # "inline": API runs processing in a background task; "external": a worker process does.
     worker_mode: str = "inline"
+    # Spec §4.10: Ollama is reachable only at this server-set URL; empty disables it.
+    ollama_url: str = ""
+    ai_timeout_seconds: float = 60
 
     @property
     def is_dev(self) -> bool:

@@ -1,19 +1,117 @@
 {
-  "home": { "title": "DOCUAI", "tagline": "Your documents, turned into knowledge you master.", "login": "Sign in", "register": "Create an account" },
-  "auth": {
-    "email": "Email address", "password": "Password", "passwordHint": "At least 12 characters.", "name": "Full name",
-    "login": "Sign in", "register": "Create an account", "forgot": "Forgot your password?", "sendLink": "Send link",
-    "newPassword": "New password", "save": "Save",
-    "checkEmail": "If the address is valid, an email has just been sent.",
-    "verified": "Address verified. You can sign in.", "resetDone": "Password changed. All your sessions were signed out.",
-    "errors": { "401": "Wrong email or password.", "423": "Account locked for 15 minutes after 5 failed attempts.", "429": "Too many attempts. Try again in a minute.", "400": "Invalid or expired link.", "422": "Check the fields.", "default": "Something went wrong." }
+  "home": {
+    "title": "DOCUAI",
+    "tagline": "Your documents, turned into knowledge you master.",
+    "login": "Sign in",
+    "register": "Create an account"
   },
-  "dash": { "hello": "Hello", "unverified": "Verify your email address to enable AI features.", "sessions": "Active sessions", "current": "this device", "revoke": "Revoke", "logoutAll": "Sign out all devices", "logout": "Sign out", "documents": "My documents", "back": "Dashboard" },
+  "auth": {
+    "email": "Email address",
+    "password": "Password",
+    "passwordHint": "At least 12 characters.",
+    "name": "Full name",
+    "login": "Sign in",
+    "register": "Create an account",
+    "forgot": "Forgot your password?",
+    "sendLink": "Send link",
+    "newPassword": "New password",
+    "save": "Save",
+    "checkEmail": "If the address is valid, an email has just been sent.",
+    "verified": "Address verified. You can sign in.",
+    "resetDone": "Password changed. All your sessions were signed out.",
+    "errors": {
+      "401": "Wrong email or password.",
+      "423": "Account locked for 15 minutes after 5 failed attempts.",
+      "429": "Too many attempts. Try again in a minute.",
+      "400": "Invalid or expired link.",
+      "422": "Check the fields.",
+      "default": "Something went wrong."
+    }
+  },
+  "dash": {
+    "hello": "Hello",
+    "unverified": "Verify your email address to enable AI features.",
+    "sessions": "Active sessions",
+    "current": "this device",
+    "revoke": "Revoke",
+    "logoutAll": "Sign out all devices",
+    "logout": "Sign out",
+    "documents": "My documents",
+    "back": "Dashboard",
+    "ai": "AI providers"
+  },
   "docs": {
-    "title": "My documents", "drop": "Drop files here or choose them", "limits": "PDF or DOCX, up to 25 MB per file.",
-    "empty": "No documents yet.", "download": "Download", "delete": "Delete", "confirmDelete": "Delete “{name}” and all its versions? This cannot be undone.",
-    "page": "Page", "noPages": "No extracted text yet.",
-    "status": { "uploaded": "Queued", "scanning": "Checking", "extracting": "Extracting", "extracted": "Ready" },
-    "errors": { "PASSWORD_PROTECTED": "Password protected", "CORRUPTED": "Damaged file", "OCR_DISABLED": "Scanned PDF: OCR is off", "UNSUPPORTED_TYPE": "Unsupported format (PDF or DOCX)", "ARCHIVE_TOO_LARGE": "Archive too large or suspicious", "TOO_MANY_PAGES": "More than 500 pages", "EMPTY_DOCUMENT": "Empty document", "INTERNAL_ERROR": "Processing error", "default": "Upload failed" }
+    "title": "My documents",
+    "drop": "Drop files here or choose them",
+    "limits": "PDF or DOCX, up to 25 MB per file.",
+    "empty": "No documents yet.",
+    "download": "Download",
+    "delete": "Delete",
+    "confirmDelete": "Delete “{name}” and all its versions? This cannot be undone.",
+    "page": "Page",
+    "noPages": "No extracted text yet.",
+    "status": {
+      "uploaded": "Queued",
+      "scanning": "Checking",
+      "extracting": "Extracting",
+      "extracted": "Ready"
+    },
+    "errors": {
+      "PASSWORD_PROTECTED": "Password protected",
+      "CORRUPTED": "Damaged file",
+      "OCR_DISABLED": "Scanned PDF: OCR is off",
+      "UNSUPPORTED_TYPE": "Unsupported format (PDF or DOCX)",
+      "ARCHIVE_TOO_LARGE": "Archive too large or suspicious",
+      "TOO_MANY_PAGES": "More than 500 pages",
+      "EMPTY_DOCUMENT": "Empty document",
+      "INTERNAL_ERROR": "Processing error",
+      "default": "Upload failed"
+    }
+  },
+  "ai": {
+    "title": "AI providers",
+    "byok": "Your keys are encrypted on the server and never shown again. DOCUAI pays for no calls: billing happens at your provider. A ChatGPT or Claude subscription does not replace an API key.",
+    "providers": "Configured keys",
+    "none": "No provider configured.",
+    "provider": "Provider",
+    "key": "API key",
+    "add": "Add and test",
+    "added": "Key verified and saved.",
+    "test": "Test",
+    "testOk": "Connection works.",
+    "delete": "Delete",
+    "confirmDelete": "Delete the {name} key? Tasks using it will have no provider.",
+    "consent": "Allow sending my documents' content",
+    "consentConfirm": "Your documents' content will leave DOCUAI and be sent to {name}. Confirm?",
+    "routes": "Provider per task",
+    "noFallback": "If the chosen provider fails, the task stops: DOCUAI never switches to another provider.",
+    "model": "Model",
+    "save": "Save",
+    "saved": "Saved.",
+    "usage": "Usage (30 days)",
+    "indicative": "Indicative estimate",
+    "noUsage": "No calls yet.",
+    "unknownCost": "Unknown price",
+    "tasks": {
+      "document_analysis": "Document analysis",
+      "embedding": "Embeddings",
+      "rag_answer": "Question answering",
+      "course_generation": "Course generation",
+      "exercise_generation": "Exercise generation",
+      "verification": "Verification",
+      "flashcard_generation": "Flashcards"
+    },
+    "errors": {
+      "INVALID_KEY": "The provider rejected the key.",
+      "KEY_REQUIRED": "Enter a key.",
+      "UNAVAILABLE": "Provider not available on this server.",
+      "UNREACHABLE": "Provider unreachable.",
+      "TIMEOUT": "The provider is not responding.",
+      "RATE_LIMITED": "Rate limit reached, try again later.",
+      "PROVIDER_ERROR": "Provider error.",
+      "NO_EMBEDDINGS": "This provider has no embeddings.",
+      "MODEL_NOT_FOUND": "Model not found.",
+      "default": "Operation failed."
+    }
   }
 }

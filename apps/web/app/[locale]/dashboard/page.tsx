@@ -37,7 +37,7 @@ export default function Dashboard() {
     <main className="wide">
       <h1>{t.hello}{me.full_name ? `, ${me.full_name}` : ""}</h1>
       {!me.email_verified && <p className="msg warn">{t.unverified}</p>}
-      <p><Link className="btn" href={`/${locale}/documents`}>{t.documents}</Link></p>
+      <p style={{ display: "flex", gap: 8 }}><Link className="btn" href={`/${locale}/documents`}>{t.documents}</Link><Link className="btn" href={`/${locale}/settings/ai`}>{t.ai}</Link></p>
       <section className="card" style={{ marginTop: 16 }}>
         <h2 style={{ fontSize: 18, margin: 0 }}>{t.sessions}</h2>
         {sessions.map((s) => (
