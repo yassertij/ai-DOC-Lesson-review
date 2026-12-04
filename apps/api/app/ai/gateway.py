@@ -108,8 +108,17 @@ def generate(db: Session, user_id: uuid.UUID, task: str, messages: list[Message]
     return r
 
 
-def embed(db: Session, user_id: uuid.UUID, texts: list[str]) -> EmbeddingResult:
-    row, model = _route(db, user_id, "embedding", contains_document=True)
+def embedding_route(db: Session, user_id: uuid.UUID) -> tuple[str, str] | None:
+    """(provider, model) of the user's active embedding route, or None. No consent check."""
+    route = db.scalar(select(AITaskRoute).where(AITaskRoute.user_id == user_id,
+                                                AITaskRoute.task_type == "embedding"))
+    row = route and db.get(AIProvider, route.provider_id)
+    return (row.provider, route.model) if row and row.is_active else None
+
+
+def embed(db: Session, user_id: uuid.UUID, texts: list[str],
+          contains_document: bool = True) -> EmbeddingResult:
+    row, model = _route(db, user_id, "embedding", contains_document)
     try:
         r = call(row, lambda a: a.embed(texts, model))
     except ProviderError as e:

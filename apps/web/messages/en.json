@@ -38,7 +38,8 @@
     "logout": "Sign out",
     "documents": "My documents",
     "back": "Dashboard",
-    "ai": "AI providers"
+    "ai": "AI providers",
+    "chat": "Assistant"
   },
   "docs": {
     "title": "My documents",
@@ -54,7 +55,11 @@
       "uploaded": "Queued",
       "scanning": "Checking",
       "extracting": "Extracting",
-      "extracted": "Ready"
+      "extracted": "Ready",
+      "chunking": "Chunking",
+      "embedding": "Embedding",
+      "indexing": "Indexing",
+      "indexed": "Ready"
     },
     "errors": {
       "PASSWORD_PROTECTED": "Password protected",
@@ -65,7 +70,13 @@
       "TOO_MANY_PAGES": "More than 500 pages",
       "EMPTY_DOCUMENT": "Empty document",
       "INTERNAL_ERROR": "Processing error",
-      "default": "Upload failed"
+      "default": "Upload failed",
+      "CONSENT_REQUIRED": "Consent needed for the embedding provider",
+      "INVALID_KEY": "Embedding key rejected",
+      "RATE_LIMITED": "Provider rate limit reached",
+      "PROVIDER_ERROR": "Embedding provider error",
+      "UNREACHABLE": "Provider unreachable",
+      "TIMEOUT": "Provider too slow"
     }
   },
   "ai": {
@@ -112,6 +123,31 @@
       "NO_EMBEDDINGS": "This provider has no embeddings.",
       "MODEL_NOT_FOUND": "Model not found.",
       "default": "Operation failed."
+    },
+    "reindexConfirm": "Changing the embedding model re-sends all your documents to the provider for re-indexing. Continue?"
+  },
+  "chat": {
+    "title": "Document assistant",
+    "scope": "Documents to search (none ticked = all)",
+    "noDocs": "No ready documents. Import a PDF or DOCX.",
+    "history": "Conversations",
+    "newChat": "New conversation",
+    "question": "Your question",
+    "send": "Send",
+    "working": "Thinking…",
+    "compare": "Compare selection",
+    "compareDefault": "Compare these documents: main ideas, common points and differences.",
+    "noSource": "No relevant source was found in your documents. No answer was made up.",
+    "unsupported": "The model cited no source: treat this answer with care.",
+    "limits": "Limits:",
+    "aiNote": "AI-generated answers from your documents; check the cited passages.",
+    "summarize": "Summarise",
+    "section": "Section",
+    "wholeDoc": "Whole document",
+    "errors": {
+      "NO_ROUTE": "First choose a provider for this task in AI providers.",
+      "CONSENT_REQUIRED": "Allow sending content to the provider in AI providers.",
+      "NOT_INDEXED": "Document not indexed yet."
     }
   }
 }

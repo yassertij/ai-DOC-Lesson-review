@@ -2,8 +2,8 @@
 import uuid
 from datetime import datetime, timezone
 
-from sqlalchemy import (CheckConstraint, DateTime, ForeignKey, Integer, String, Text,
-                        UniqueConstraint, Uuid)
+from sqlalchemy import (JSON, CheckConstraint, DateTime, ForeignKey, Integer, LargeBinary, String,
+                        Text, UniqueConstraint, Uuid)
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db import Base
@@ -183,3 +183,69 @@ class AIUsageLog(Base):
     estimated_cost: Mapped[float | None] = mapped_column()
     status: Mapped[str] = mapped_column(String(32))
     created_at: Mapped[datetime] = mapped_column(TS, default=now, index=True)
+
+
+class EmbeddingModel(Base):
+    __tablename__ = "embedding_models"
+    __table_args__ = (UniqueConstraint("provider", "model_name", name="uq_embedding_model"),)
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    provider: Mapped[str] = mapped_column(String(16))
+    model_name: Mapped[str] = mapped_column(String(128))
+    dimension: Mapped[int] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(TS, default=now)
+
+
+class DocumentChunk(Base):
+    __tablename__ = "document_chunks"
+    __table_args__ = (UniqueConstraint("version_id", "chunk_index", name="uq_chunk"),)
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(UserFK(), index=True)
+    document_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("documents.id", ondelete="CASCADE"), index=True)
+    version_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("document_versions.id", ondelete="CASCADE"))
+    page_number: Mapped[int] = mapped_column(Integer)
+    section_title: Mapped[str | None] = mapped_column(String(300))
+    chunk_index: Mapped[int] = mapped_column(Integer)
+    content: Mapped[str] = mapped_column(Text)
+    embedding_model_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("embedding_models.id", ondelete="SET NULL"))
+    # shortcut: float32 bytes scored in Python, portable SQLite/Postgres; move to a pgvector column
+    # with an HNSW index when a user's chunk count makes the scan slow (spec §4.4).
+    embedding: Mapped[bytes | None] = mapped_column(LargeBinary)
+    meta: Mapped[dict | None] = mapped_column("metadata", JSON)
+
+
+class Conversation(Base):
+    __tablename__ = "conversations"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(UserFK(), index=True)
+    title: Mapped[str] = mapped_column(String(200))
+    created_at: Mapped[datetime] = mapped_column(TS, default=now)
+
+
+class ChatMessage(Base):
+    __tablename__ = "messages"
+    __table_args__ = (CheckConstraint("role in ('user','assistant','system')", name="ck_msg_role"),)
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    conversation_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("conversations.id", ondelete="CASCADE"), index=True)
+    role: Mapped[str] = mapped_column(String(16))
+    content: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(TS, default=now)
+
+
+class MessageSource(Base):
+    __tablename__ = "message_sources"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    message_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("messages.id", ondelete="CASCADE"), index=True)
+    document_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("documents.id", ondelete="CASCADE"))
+    version_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("document_versions.id", ondelete="CASCADE"))
+    page_number: Mapped[int] = mapped_column(Integer)
+    chunk_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("document_chunks.id", ondelete="SET NULL"))
+    citation: Mapped[int] = mapped_column(Integer)  # the [n] used in the answer
+    quoted_text: Mapped[str] = mapped_column(Text)
+    relevance_score: Mapped[float] = mapped_column()

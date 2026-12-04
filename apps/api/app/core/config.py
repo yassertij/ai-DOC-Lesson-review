@@ -37,6 +37,13 @@ class Settings(BaseSettings):
     # Spec §4.10: Ollama is reachable only at this server-set URL; empty disables it.
     ollama_url: str = ""
     ai_timeout_seconds: float = 60
+    # Spec §4.4 RAG. A chunk is relevant if it holds this share of the question's terms, or if its
+    # cosine similarity reaches rag_min_similarity (model-dependent: tune on docs/evaluation.md).
+    rag_top_k: int = 8
+    rag_min_coverage: float = 0.5
+    rag_min_similarity: float = 0.45
+    rag_history_messages: int = 6
+    summary_group_words: int = 3000
 
     @property
     def is_dev(self) -> bool:

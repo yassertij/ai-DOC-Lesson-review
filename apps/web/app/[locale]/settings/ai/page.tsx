@@ -123,7 +123,16 @@ export default function AISettings() {
           <form className="row" key={r.task_type} onSubmit={(e) => {
             e.preventDefault();
             const f = new FormData(e.currentTarget);
-            run(() => api(`/ai/routes/${r.task_type}`, { provider_id: f.get("p"), model: f.get("m") }, "PUT"), t.saved);
+            const body = { provider_id: f.get("p"), model: f.get("m") };
+            run(async () => {
+              try {
+                await api(`/ai/routes/${r.task_type}`, body, "PUT");
+              } catch (err) {
+                // A new embedding model re-sends every document: ask first (spec §6.2).
+                if (!(err instanceof ApiError && err.message === "REINDEX_REQUIRED")) throw err;
+                if (window.confirm(t.reindexConfirm)) await api(`/ai/routes/${r.task_type}`, { ...body, confirm_reindex: true }, "PUT");
+              }
+            }, t.saved);
           }}>
             <span>{(t.tasks as Record<string, string>)[r.task_type] ?? r.task_type}</span>
             <select name="p" defaultValue={r.provider_id ?? ""} required aria-label={t.provider}>

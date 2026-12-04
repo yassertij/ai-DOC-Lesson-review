@@ -3,7 +3,7 @@ import uuid
 from datetime import datetime, timedelta
 from typing import Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 from sqlalchemy import Integer, cast, func, select
 from sqlalchemy.orm import Session
@@ -12,8 +12,9 @@ from app.ai import gateway
 from app.ai.providers import REGISTRY
 from app.ai.providers.base import ProviderError
 from app.api.deps import Current, current
+from app.api.documents import schedule
 from app.db import get_db
-from app.models import TASKS, AIProvider, AITaskRoute, AIUsageLog, now
+from app.models import PROCESSING, TASKS, AIProvider, AITaskRoute, AIUsageLog, Document, now
 from app.security.crypto import encrypt_secret
 
 router = APIRouter(prefix="/ai", tags=["ai"])
@@ -47,6 +48,7 @@ class ProviderOut(BaseModel):
 class RouteIn(BaseModel):
     provider_id: uuid.UUID
     model: str = Field(min_length=1, max_length=128)
+    confirm_reindex: bool = False  # embedding changes re-send every document (spec §6.2)
 
 
 def out(p: AIProvider) -> ProviderOut:
@@ -153,19 +155,31 @@ def routes(c: Current = Depends(current), db: Session = Depends(get_db)):
 
 
 @router.put("/routes/{task_type}")
-def set_route(task_type: Task, body: RouteIn, c: Current = Depends(current),
+def set_route(task_type: Task, body: RouteIn, bg: BackgroundTasks, c: Current = Depends(current),
               db: Session = Depends(get_db)):
     p = own(db, c.user.id, body.provider_id)
     if task_type == "embedding" and not gateway.capabilities(p.provider).embeddings:
         raise HTTPException(422, "NO_EMBEDDINGS")
     r = db.scalar(select(AITaskRoute).where(AITaskRoute.user_id == c.user.id,
                                             AITaskRoute.task_type == task_type))
+    reindex: list[Document] = []
+    if task_type == "embedding" and (not r or (r.provider_id, r.model) != (p.id, body.model)):
+        # One embedding model per document: a new model means re-embedding the whole library.
+        reindex = list(db.scalars(select(Document).where(
+            Document.user_id == c.user.id, Document.status.not_in(PROCESSING),
+            Document.current_version_id.is_not(None))))
+        if reindex and not body.confirm_reindex:
+            raise HTTPException(409, "REINDEX_REQUIRED")
     if not r:
         r = AITaskRoute(user_id=c.user.id, task_type=task_type)
         db.add(r)
     r.provider_id, r.model = p.id, body.model
+    for d in reindex:
+        d.status, d.error_code = "uploaded", None
     db.commit()
-    return {"task_type": task_type, "provider_id": p.id, "model": r.model}
+    for d in reindex:
+        schedule(bg, d)
+    return {"task_type": task_type, "provider_id": p.id, "model": r.model, "reindexing": len(reindex)}
 
 
 @router.get("/usage")

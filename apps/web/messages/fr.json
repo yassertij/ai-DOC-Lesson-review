@@ -38,7 +38,8 @@
     "logout": "Se déconnecter",
     "documents": "Mes documents",
     "back": "Tableau de bord",
-    "ai": "Fournisseurs d'IA"
+    "ai": "Fournisseurs d'IA",
+    "chat": "Assistant"
   },
   "docs": {
     "title": "Mes documents",
@@ -54,7 +55,11 @@
       "uploaded": "En attente",
       "scanning": "Vérification",
       "extracting": "Extraction",
-      "extracted": "Prêt"
+      "extracted": "Prêt",
+      "chunking": "Découpage",
+      "embedding": "Vectorisation",
+      "indexing": "Indexation",
+      "indexed": "Prêt"
     },
     "errors": {
       "PASSWORD_PROTECTED": "Protégé par mot de passe",
@@ -65,7 +70,13 @@
       "TOO_MANY_PAGES": "Plus de 500 pages",
       "EMPTY_DOCUMENT": "Document vide",
       "INTERNAL_ERROR": "Erreur de traitement",
-      "default": "Échec de l'import"
+      "default": "Échec de l'import",
+      "CONSENT_REQUIRED": "Consentement requis pour le fournisseur d'embeddings",
+      "INVALID_KEY": "Clé d'embeddings refusée",
+      "RATE_LIMITED": "Limite du fournisseur atteinte",
+      "PROVIDER_ERROR": "Erreur du fournisseur d'embeddings",
+      "UNREACHABLE": "Fournisseur injoignable",
+      "TIMEOUT": "Fournisseur trop lent"
     }
   },
   "ai": {
@@ -112,6 +123,31 @@
       "NO_EMBEDDINGS": "Ce fournisseur ne propose pas d'embeddings.",
       "MODEL_NOT_FOUND": "Modèle introuvable.",
       "default": "Échec de l'opération."
+    },
+    "reindexConfirm": "Changer le modèle d'embeddings renvoie tous vos documents au fournisseur pour réindexation. Continuer ?"
+  },
+  "chat": {
+    "title": "Assistant documentaire",
+    "scope": "Documents interrogés (aucun coché = tous)",
+    "noDocs": "Aucun document prêt. Importez un PDF ou un DOCX.",
+    "history": "Conversations",
+    "newChat": "Nouvelle conversation",
+    "question": "Votre question",
+    "send": "Envoyer",
+    "working": "Réflexion…",
+    "compare": "Comparer la sélection",
+    "compareDefault": "Compare ces documents : idées principales, points communs et différences.",
+    "noSource": "Aucune source pertinente n'a été trouvée dans vos documents. Aucune réponse n'a été inventée.",
+    "unsupported": "Le modèle n'a cité aucune source : vérifiez cette réponse avec prudence.",
+    "limits": "Limites :",
+    "aiNote": "Réponses générées par IA à partir de vos documents ; vérifiez les passages cités.",
+    "summarize": "Résumer",
+    "section": "Section",
+    "wholeDoc": "Tout le document",
+    "errors": {
+      "NO_ROUTE": "Choisissez d'abord un fournisseur pour cette tâche dans Fournisseurs d'IA.",
+      "CONSENT_REQUIRED": "Autorisez l'envoi du contenu au fournisseur dans Fournisseurs d'IA.",
+      "NOT_INDEXED": "Document pas encore indexé."
     }
   }
 }

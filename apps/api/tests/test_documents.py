@@ -19,7 +19,7 @@ def test_pdf_upload_extracts_pages(alice):
     r = up(alice, files.pdf([FR, "Page deux : la résistance est en ohms."]))
     assert r.status_code == 201
     doc = alice.get(f"{D}/{r.json()['id']}").json()
-    assert doc["status"] == "extracted" and doc["page_count"] == 2 and doc["language"] == "fr"
+    assert doc["status"] == "indexed" and doc["page_count"] == 2 and doc["language"] == "fr"
     pages = alice.get(f"{D}/{doc['id']}/pages").json()
     assert pages[0]["page_number"] == 1 and "Ohm" in pages[0]["text"]
 
@@ -27,7 +27,7 @@ def test_pdf_upload_extracts_pages(alice):
 def test_docx_upload_splits_on_page_breaks(alice):
     r = up(alice, files.docx([EN, "second page text"], page_break_after=0), "notes.docx")
     doc = alice.get(f"{D}/{r.json()['id']}").json()
-    assert doc["file_type"] == "docx" and doc["status"] == "extracted"
+    assert doc["file_type"] == "docx" and doc["status"] == "indexed"
     assert doc["page_count"] == 2 and doc["language"] == "en"
 
 
