@@ -249,3 +249,68 @@ class MessageSource(Base):
     citation: Mapped[int] = mapped_column(Integer)  # the [n] used in the answer
     quoted_text: Mapped[str] = mapped_column(Text)
     relevance_score: Mapped[float] = mapped_column()
+
+
+class Course(Base):
+    __tablename__ = "courses"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(UserFK(), index=True)
+    title: Mapped[str] = mapped_column(String(300))
+    description: Mapped[str | None] = mapped_column(Text)
+    language: Mapped[str | None] = mapped_column(String(8))
+    level: Mapped[str] = mapped_column(String(16), default="intermediate")
+    # queued -> generating -> ready | partial (some lessons failed) | failed
+    status: Mapped[str] = mapped_column(String(16), default="queued", index=True)
+    error_code: Mapped[str | None] = mapped_column(String(32))
+    created_at: Mapped[datetime] = mapped_column(TS, default=now)
+
+
+class CourseDocument(Base):
+    __tablename__ = "course_documents"
+    course_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("courses.id", ondelete="CASCADE"), primary_key=True)
+    document_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("documents.id", ondelete="CASCADE"), primary_key=True)
+
+
+class CourseModule(Base):
+    __tablename__ = "modules"
+    __table_args__ = (UniqueConstraint("course_id", "position", name="uq_module_position"),)
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    course_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("courses.id", ondelete="CASCADE"), index=True)
+    title: Mapped[str] = mapped_column(String(300))
+    position: Mapped[int] = mapped_column(Integer)
+
+
+class Lesson(Base):
+    __tablename__ = "lessons"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    module_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("modules.id", ondelete="CASCADE"), index=True)
+    # Reformulations point at the original lesson, which is never replaced (spec §4.5).
+    parent_lesson_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("lessons.id", ondelete="CASCADE"), index=True)
+    title: Mapped[str] = mapped_column(String(300))
+    content: Mapped[dict | None] = mapped_column(JSON)
+    content_schema_version: Mapped[int | None] = mapped_column(Integer)
+    objectives: Mapped[list | None] = mapped_column(JSON)
+    level: Mapped[str | None] = mapped_column(String(16))
+    position: Mapped[int] = mapped_column(Integer)
+    status: Mapped[str] = mapped_column(String(16), default="pending")  # pending | ready | failed
+    created_at: Mapped[datetime] = mapped_column(TS, default=now)
+
+
+class LessonSource(Base):
+    """Exact passages a lesson was built from. Page and quote are copied so the reference
+    survives re-chunking (chunk_id then becomes NULL)."""
+    __tablename__ = "lesson_sources"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    lesson_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("lessons.id", ondelete="CASCADE"), index=True)
+    chunk_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("document_chunks.id", ondelete="SET NULL"))
+    document_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("documents.id", ondelete="CASCADE"))
+    page_number: Mapped[int] = mapped_column(Integer)
+    section_title: Mapped[str | None] = mapped_column(String(300))
+    quote: Mapped[str] = mapped_column(Text)

@@ -39,7 +39,8 @@
     "documents": "My documents",
     "back": "Dashboard",
     "ai": "AI providers",
-    "chat": "Assistant"
+    "chat": "Assistant",
+    "courses": "My courses"
   },
   "docs": {
     "title": "My documents",
@@ -147,7 +148,51 @@
     "errors": {
       "NO_ROUTE": "First choose a provider for this task in AI providers.",
       "CONSENT_REQUIRED": "Allow sending content to the provider in AI providers.",
-      "NOT_INDEXED": "Document not indexed yet."
+      "NOT_INDEXED": "Document not indexed yet.",
+      "INVALID_PLAN": "The provider did not return a valid plan.",
+      "INVALID_LESSON": "The provider did not return a valid lesson.",
+      "EMPTY": "No usable text.",
+      "INTERNAL_ERROR": "Internal error."
     }
+  },
+  "learn": {
+    "title": "My courses",
+    "new": "Generate a course",
+    "level": "Level",
+    "generate": "Generate",
+    "empty": "No courses yet.",
+    "costNote": "Generation sends the documents' content to your provider and makes one call per lesson.",
+    "levels": {
+      "very_simple": "Very simple",
+      "intermediate": "Intermediate",
+      "university": "University",
+      "advanced": "In depth"
+    },
+    "status": {
+      "queued": "Queued",
+      "generating": "Generating…",
+      "ready": "Ready",
+      "partial": "Partial",
+      "failed": "Failed",
+      "pending": "Pending"
+    },
+    "explain": "Explain at this level",
+    "reformulate": "Reformulate",
+    "versions": "Versions",
+    "original": "Original",
+    "variant": "Variant",
+    "objectives": "Objectives",
+    "prerequisites": "Prerequisites",
+    "definition": "Definition",
+    "explanation": "Explanation",
+    "concepts": "Key notions",
+    "examples": "Examples",
+    "method": "Method",
+    "formulas": "Formulas",
+    "mistakes": "Common mistakes",
+    "summary": "Summary",
+    "questions": "Comprehension questions",
+    "sources": "Document sources",
+    "backCourse": "Back to course"
   }
 }

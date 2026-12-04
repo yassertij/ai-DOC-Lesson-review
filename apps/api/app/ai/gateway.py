@@ -89,6 +89,11 @@ def _route(db: Session, user_id: uuid.UUID, task: str,
     return row, route.model
 
 
+def check_route(db: Session, user_id: uuid.UUID, task: str, contains_document: bool = True) -> None:
+    """Raises NoRoute / ConsentRequired without calling anything."""
+    _route(db, user_id, task, contains_document)
+
+
 def _log(db: Session, row: AIProvider, model: str, task: str, tin: int, tout: int, status: str):
     db.add(AIUsageLog(user_id=row.user_id, provider=row.provider, model=model, task_type=task,
                       input_tokens=tin, output_tokens=tout, status=status,

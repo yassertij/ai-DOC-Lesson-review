@@ -1,19 +1,23 @@
 """Document worker for WORKER_MODE=external: `python -m app.workers.run`.
 
-The queue is the documents table itself (status='uploaded'), so no broker is needed."""
+The queues are the documents (status='uploaded') and courses (status='queued') tables, so no broker is needed."""
 import time
 
 from app.db import SessionLocal
 from app.document_engine.pipeline import pending, process
+from app.learning import engine
 
 
 def main() -> None:
     while True:
         with SessionLocal() as db:
             ids = pending(db)
+            courses = engine.pending(db)
         for i in ids:
             process(i)
-        if not ids:
+        for c in courses:
+            engine.generate(c)
+        if not ids and not courses:
             time.sleep(2)
 
 

@@ -39,7 +39,8 @@
     "documents": "Mes documents",
     "back": "Tableau de bord",
     "ai": "Fournisseurs d'IA",
-    "chat": "Assistant"
+    "chat": "Assistant",
+    "courses": "Mes cours"
   },
   "docs": {
     "title": "Mes documents",
@@ -147,7 +148,51 @@
     "errors": {
       "NO_ROUTE": "Choisissez d'abord un fournisseur pour cette tâche dans Fournisseurs d'IA.",
       "CONSENT_REQUIRED": "Autorisez l'envoi du contenu au fournisseur dans Fournisseurs d'IA.",
-      "NOT_INDEXED": "Document pas encore indexé."
+      "NOT_INDEXED": "Document pas encore indexé.",
+      "INVALID_PLAN": "Le fournisseur n'a pas produit de plan valide.",
+      "INVALID_LESSON": "Le fournisseur n'a pas produit de leçon valide.",
+      "EMPTY": "Aucun texte exploitable.",
+      "INTERNAL_ERROR": "Erreur interne."
     }
+  },
+  "learn": {
+    "title": "Mes cours",
+    "new": "Générer un cours",
+    "level": "Niveau",
+    "generate": "Générer",
+    "empty": "Aucun cours pour l'instant.",
+    "costNote": "La génération envoie le contenu des documents à votre fournisseur et fait un appel par leçon.",
+    "levels": {
+      "very_simple": "Très simple",
+      "intermediate": "Intermédiaire",
+      "university": "Universitaire",
+      "advanced": "Approfondi"
+    },
+    "status": {
+      "queued": "En attente",
+      "generating": "Génération…",
+      "ready": "Prêt",
+      "partial": "Partiel",
+      "failed": "Échec",
+      "pending": "En attente"
+    },
+    "explain": "Expliquer à ce niveau",
+    "reformulate": "Reformuler",
+    "versions": "Versions",
+    "original": "Original",
+    "variant": "Variante",
+    "objectives": "Objectifs",
+    "prerequisites": "Prérequis",
+    "definition": "Définition",
+    "explanation": "Explication",
+    "concepts": "Notions",
+    "examples": "Exemples",
+    "method": "Méthode",
+    "formulas": "Formules",
+    "mistakes": "Erreurs fréquentes",
+    "summary": "Résumé",
+    "questions": "Questions de compréhension",
+    "sources": "Sources du document",
+    "backCourse": "Retour au cours"
   }
 }
