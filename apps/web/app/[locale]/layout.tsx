@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { dir, isLocale, locales } from "../../lib/i18n";
+import "../globals.css";
 
 export const generateStaticParams = () => locales.map((locale) => ({ locale }));
 

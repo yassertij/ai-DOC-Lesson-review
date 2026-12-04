@@ -1,1 +1,12 @@
-{ "home": { "title": "DOCUAI", "tagline": "Your documents, turned into knowledge you master." } }
+{
+  "home": { "title": "DOCUAI", "tagline": "Your documents, turned into knowledge you master.", "login": "Sign in", "register": "Create an account" },
+  "auth": {
+    "email": "Email address", "password": "Password", "passwordHint": "At least 12 characters.", "name": "Full name",
+    "login": "Sign in", "register": "Create an account", "forgot": "Forgot your password?", "sendLink": "Send link",
+    "newPassword": "New password", "save": "Save",
+    "checkEmail": "If the address is valid, an email has just been sent.",
+    "verified": "Address verified. You can sign in.", "resetDone": "Password changed. All your sessions were signed out.",
+    "errors": { "401": "Wrong email or password.", "423": "Account locked for 15 minutes after 5 failed attempts.", "429": "Too many attempts. Try again in a minute.", "400": "Invalid or expired link.", "422": "Check the fields.", "default": "Something went wrong." }
+  },
+  "dash": { "hello": "Hello", "unverified": "Verify your email address to enable AI features.", "sessions": "Active sessions", "current": "this device", "revoke": "Revoke", "logoutAll": "Sign out all devices", "logout": "Sign out" }
+}

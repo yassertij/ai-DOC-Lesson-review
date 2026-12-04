@@ -1,0 +1,28 @@
+export type Me = {
+  id: string;
+  email: string;
+  full_name: string | null;
+  role: "user" | "admin";
+  preferred_language: string;
+  email_verified: boolean;
+};
+
+export class ApiError extends Error {
+  constructor(public status: number, title: string) {
+    super(title);
+  }
+}
+
+export async function api<T = unknown>(path: string, body?: unknown, method?: string): Promise<T> {
+  const r = await fetch(`/api/v1${path}`, {
+    method: method ?? (body === undefined ? "GET" : "POST"),
+    headers: body === undefined ? undefined : { "Content-Type": "application/json" },
+    body: body === undefined ? undefined : JSON.stringify(body),
+    credentials: "same-origin",
+  });
+  if (!r.ok) {
+    const p = await r.json().catch(() => ({}));
+    throw new ApiError(r.status, p.title ?? r.statusText);
+  }
+  return (r.status === 204 ? undefined : await r.json()) as T;
+}

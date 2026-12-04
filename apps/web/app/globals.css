@@ -1,0 +1,36 @@
+/* Spec §10.1 palette; dark mode follows the OS. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f8fafc, #0b1120);
+  --card: light-dark(#ffffff, #111827);
+  --ink: light-dark(#111827, #e5e7eb);
+  --mute: light-dark(#64748b, #94a3b8);
+  --line: light-dark(#e2e8f0, #1f2937);
+  --pri: light-dark(#2563eb, #60a5fa);
+  --on-pri: light-dark(#ffffff, #0b1120);
+  --ok: light-dark(#16a34a, #4ade80);
+  --warn: light-dark(#b45309, #fbbf24);
+  --bad: light-dark(#dc2626, #f87171);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, "Noto Sans Arabic", sans-serif; }
+main { max-width: 440px; margin: 8vh auto; padding: 0 16px; }
+main.wide { max-width: 720px; }
+h1 { font-size: 28px; margin: 0 0 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+label { display: block; font-weight: 500; margin: 14px 0 4px; }
+input { width: 100%; font: inherit; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); }
+.hint { font-size: 13px; color: var(--mute); margin: 4px 0 0; }
+button, .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--pri); color: var(--on-pri); font: 600 15px system-ui, sans-serif; cursor: pointer; text-decoration: none; }
+button.ghost { background: none; color: var(--ink); border: 1px solid var(--line); }
+button:disabled { opacity: .6; cursor: wait; }
+form button[type=submit] { width: 100%; margin-top: 20px; }
+:focus-visible { outline: 3px solid var(--pri); outline-offset: 2px; }
+.msg { margin-top: 14px; padding: 10px 12px; border-radius: 10px; font-size: 14px; }
+.msg.err { background: color-mix(in srgb, var(--bad) 12%, transparent); color: var(--bad); }
+.msg.ok { background: color-mix(in srgb, var(--ok) 12%, transparent); color: var(--ok); }
+.msg.warn { background: color-mix(in srgb, var(--warn) 12%, transparent); color: var(--warn); }
+.links { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 16px; font-size: 14px; }
+a { color: var(--pri); }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.langs { display: flex; gap: 12px; justify-content: center; margin-top: 24px; font-size: 14px; }

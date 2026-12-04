@@ -5,11 +5,22 @@ jobs:
   api:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: apps/api } }
+    services:
+      db:
+        image: pgvector/pgvector:pg17
+        env: { POSTGRES_USER: docuai, POSTGRES_PASSWORD: ci, POSTGRES_DB: docuai_test }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://docuai:ci@localhost:5432/docuai_test
+      TEST_DATABASE_URL: postgresql+psycopg://docuai:ci@localhost:5432/docuai_test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
       - run: pip install -e ".[dev]"
+      - name: Migrations are reversible
+        run: alembic upgrade head && alembic downgrade base && alembic upgrade head && alembic downgrade base
       - run: python -m pytest
       - run: python -m bandit -q -r app
       - run: pip-audit

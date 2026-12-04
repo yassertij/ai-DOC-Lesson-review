@@ -1,1 +1,12 @@
-{ "home": { "title": "DOCUAI", "tagline": "Vos documents, transformés en connaissances maîtrisées." } }
+{
+  "home": { "title": "DOCUAI", "tagline": "Vos documents, transformés en connaissances maîtrisées.", "login": "Se connecter", "register": "Créer un compte" },
+  "auth": {
+    "email": "Adresse e-mail", "password": "Mot de passe", "passwordHint": "12 caractères minimum.", "name": "Nom complet",
+    "login": "Se connecter", "register": "Créer un compte", "forgot": "Mot de passe oublié ?", "sendLink": "Envoyer le lien",
+    "newPassword": "Nouveau mot de passe", "save": "Enregistrer",
+    "checkEmail": "Si l'adresse est valide, un e-mail vient d'être envoyé.",
+    "verified": "Adresse vérifiée. Vous pouvez vous connecter.", "resetDone": "Mot de passe modifié. Toutes vos sessions ont été fermées.",
+    "errors": { "401": "E-mail ou mot de passe incorrect.", "423": "Compte verrouillé 15 minutes après 5 échecs.", "429": "Trop de tentatives. Réessayez dans une minute.", "400": "Lien invalide ou expiré.", "422": "Vérifiez les champs.", "default": "Une erreur est survenue." }
+  },
+  "dash": { "hello": "Bonjour", "unverified": "Vérifiez votre adresse e-mail pour activer les fonctions IA.", "sessions": "Sessions actives", "current": "cet appareil", "revoke": "Révoquer", "logoutAll": "Déconnecter tous les appareils", "logout": "Se déconnecter" }
+}
