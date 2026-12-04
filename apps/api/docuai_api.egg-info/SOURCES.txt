@@ -1,9 +1,0 @@
-pyproject.toml
-app/__init__.py
-app/main.py
-docuai_api.egg-info/PKG-INFO
-docuai_api.egg-info/SOURCES.txt
-docuai_api.egg-info/dependency_links.txt
-docuai_api.egg-info/requires.txt
-docuai_api.egg-info/top_level.txt
-tests/test_health.py

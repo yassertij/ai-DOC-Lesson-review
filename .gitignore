@@ -8,3 +8,6 @@ node_modules/
 .next/
 storage/
 graphify-out/
+*.egg-info/
+*.tsbuildinfo
+next-env.d.ts
