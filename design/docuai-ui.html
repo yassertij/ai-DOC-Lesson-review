@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DOCUAI UI Design</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap">
+<style>
+/* VOICE: calm, precise study tool — a well-made workspace, not a chatbot.
+   IDEA: the annotated study desk — document, margin notes, citation tabs.
+   PICTURE: the live 3-pane document workspace (spec §10.4), working, at top.
+   COLOUR and TYPE: spec §10.1 palette (navy #111827, primary #2563EB); Space Grotesk / DM Sans / Noto Sans Arabic.
+   LAYOUT: app shell mock first, then dashboard, then tokens and component states. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F8FAFC,#0B1120);--card:light-dark(#FFFFFF,#111827);--ink:light-dark(#111827,#E5E7EB);
+--mute:light-dark(#64748B,#94A3B8);--line:light-dark(#E2E8F0,#1F2937);--pri:light-dark(#2563EB,#60A5FA);
+--on-pri:light-dark(#FFFFFF,#0B1120);--soft:light-dark(#EFF6FF,#172554);--ok:light-dark(#16A34A,#4ADE80);
+--warn:light-dark(#B45309,#FBBF24);--bad:light-dark(#DC2626,#F87171);--navy:#111827;
+--f-h:"Space Grotesk",system-ui,sans-serif;--f-b:"DM Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[lang=ar]{--f-h:"Noto Sans Arabic",sans-serif;--f-b:"Noto Sans Arabic",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-b);overflow-x:clip}
+h1,h2,h3{font-family:var(--f-h);line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4vw,44px)}h2{font-size:26px;margin-bottom:16px}h3{font-size:17px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:20px}
+.top p{margin:6px 0 0;color:var(--mute);max-width:62ch}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;color:var(--ink);font:500 14px var(--f-b);min-height:44px;padding:0 16px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--pri);color:var(--on-pri)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+/* app shell */
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 24px 60px -30px #11182755;min-height:600px}
+.nav{background:var(--navy);color:#CBD5E1;padding:16px 10px;display:flex;flex-direction:column;gap:2px}
+.logo{font:700 20px var(--f-h);color:#fff;padding:4px 10px 16px;display:flex;gap:8px;align-items:center}
+.nav a{display:flex;gap:10px;align-items:center;min-height:40px;padding:0 10px;border-radius:8px;color:inherit;text-decoration:none;font-size:14px}
+.nav a[aria-current]{background:#1E293B;color:#fff}.nav a:hover{background:#1E293B}
+.nav svg{width:18px;height:18px;flex:none}
+.ws{display:grid;grid-template-columns:230px minmax(0,1fr) 320px}
+.pane{border-inline-start:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:10px}
+.pane:first-child{border:0}.lbl{font-size:13px;color:var(--mute);font-weight:500}
+.doc{display:flex;gap:10px;align-items:center;padding:8px;border-radius:8px;font-size:14px;cursor:pointer;border:1px solid transparent}
+.doc[aria-selected=true]{background:var(--soft);border-color:var(--pri)}
+.ic{width:30px;height:36px;border-radius:4px;flex:none;display:grid;place-items:center;font:700 10px var(--f-b);color:#fff}
+.pdf{background:#DC2626}.docx{background:#2563EB}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:2px 8px;border-radius:99px;white-space:nowrap;font-weight:500}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.c-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.c-run{color:var(--pri);background:color-mix(in srgb,var(--pri) 12%,transparent)}
+.c-bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.reader{background:var(--bg)}
+.page{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:28px;font-size:14px;line-height:1.7;box-shadow:0 2px 6px #0001}
+.page h3{margin-bottom:10px}.page mark{background:color-mix(in srgb,var(--pri) 22%,transparent);color:inherit;border-radius:3px;padding:0 2px;transition:background .3s}
+.page mark.hot{background:color-mix(in srgb,var(--pri) 45%,transparent)}
+.pg{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.msg{padding:10px 12px;border-radius:12px;font-size:14px;max-width:95%}
+.me{background:var(--pri);color:var(--on-pri);align-self:flex-end}
+.ai{background:var(--bg);border:1px solid var(--line)}
+.cite{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:6px;background:var(--soft);color:var(--pri);font:700 12px var(--f-b);border:0;cursor:pointer;vertical-align:1px}
+.src{font-size:12px;color:var(--mute);border-top:1px dashed var(--line);margin-top:8px;padding-top:6px}
+.ask{margin-top:auto;display:flex;gap:8px}
+.ask input{flex:1;font:16px var(--f-b);min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink)}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--pri);color:var(--on-pri);font:600 14px var(--f-b);cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn.bad{background:var(--bad);color:#fff}.btn:disabled{opacity:.5;cursor:not-allowed}
+.provider{font-size:12px;color:var(--mute)}
+/* dashboard */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.big{font:700 clamp(28px,3vw,36px) var(--f-h)}.sub{font-size:13px;color:var(--mute)}
+.meter{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:10px}.meter i{display:block;height:100%;background:var(--pri);border-radius:9px}
+.span2{grid-column:span 2}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.row:last-child{border:0}
+.row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.fc{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.fc button{flex:1;min-width:64px}
+/* tokens */
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.sw div{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);font-size:13px}
+.sw span{display:block;height:64px}.sw p{margin:8px 10px}
+.types p{margin:6px 0}.note{font-size:13px;color:var(--mute);margin-top:12px}
+@media(max-width:1100px){.ws{grid-template-columns:minmax(0,1fr) 300px}.ws .pane:first-child{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.app{grid-template-columns:1fr}.nav{flex-direction:row;overflow-x:auto;padding:8px}.nav a span,.logo{display:none}.ws{grid-template-columns:1fr}.pane{border-inline-start:0;border-top:1px solid var(--line)}.grid{grid-template-columns:1fr}.span2{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div><h1 data-t="title"></h1><p data-t="lede"></p></div>
+    <div class="seg" role="group" aria-label="Language">
+      <button data-l="fr" aria-pressed="true">FR</button><button data-l="ar" aria-pressed="false">AR</button><button data-l="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+
+  <div class="app">
+    <nav class="nav" aria-label="Main">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>DOCUAI</div>
+      <div id="navlinks" style="display:contents"></div>
+    </nav>
+    <div class="ws">
+      <div class="pane">
+        <div class="lbl" data-t="mydocs"></div>
+        <div id="docs" role="listbox"></div>
+        <button class="btn ghost" data-t="import"></button>
+      </div>
+      <div class="pane reader">
+        <div class="pg"><span id="pgname"></span><span id="pgnum"></span></div>
+        <article class="page" id="page"></article>
+      </div>
+      <div class="pane">
+        <div class="lbl" data-t="assistant"></div>
+        <div class="msg me" data-t="q"></div>
+        <div class="msg ai" id="answer"></div>
+        <div class="msg ai" data-t="nosrc" style="border-style:dashed"></div>
+        <div class="ask"><label for="qq" class="lbl" style="position:absolute;left:-9999px">Question</label><input id="qq" data-tp="ph"><button class="btn" data-t="send"></button></div>
+        <div class="provider" data-t="prov"></div>
+      </div>
+    </div>
+  </div>
+  <p class="note" data-t="note1"></p>
+</div></section>
+
+<section class="band" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
+  <h2 data-t="dash"></h2>
+  <div class="grid">
+    <div class="card"><div class="sub" data-t="goal"></div><div class="big">35 / 60 min</div><div class="meter"><i style="width:58%"></i></div></div>
+    <div class="card"><div class="sub" data-t="due"></div><div class="big">18</div><div class="sub" data-t="due2"></div></div>
+    <div class="card"><div class="sub" data-t="mastery"></div><div class="big">64 %</div><div class="sub" style="color:var(--ok)" data-t="mastery2"></div></div>
+    <div class="card"><div class="sub" data-t="exam"></div><div class="big">J‑23</div><div class="sub" style="color:var(--warn)" data-t="deficit"></div></div>
+    <div class="card span2"><h3 data-t="today"></h3><div id="sessions"></div></div>
+    <div class="card span2"><h3 data-t="fcard"></h3>
+      <p style="margin:12px 0 4px;font-weight:500" data-t="fq"></p><p class="sub" data-t="fsrc"></p>
+      <div class="fc"><button class="btn bad">Again</button><button class="btn ghost">Hard</button><button class="btn">Good</button><button class="btn ghost">Easy</button></div>
+    </div>
+  </div>
+  <p class="note" data-t="sample"></p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 data-t="tokens"></h2>
+  <div class="sw" id="sw"></div>
+  <div class="grid" style="margin-top:20px">
+    <div class="card span2 types"><h3 style="margin-bottom:8px" data-t="type"></h3>
+      <p style="font:700 32px var(--f-h)">Space Grotesk 32</p><p style="font:600 20px var(--f-h)">Space Grotesk 20</p>
+      <p>DM Sans 16 — body, 1.55</p><p dir="rtl" style="font:600 18px 'Noto Sans Arabic'">نوتو سانس العربية — واجهة عربية</p></div>
+    <div class="card span2"><h3 style="margin-bottom:10px" data-t="states"></h3>
+      <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip c-run">embedding</span><span class="chip c-ok">indexed</span><span class="chip c-bad">PASSWORD_PROTECTED</span><span class="chip c-bad">OCR_DISABLED</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"><button class="btn">Primary</button><button class="btn ghost">Ghost</button><button class="btn bad">Danger</button><button class="btn" disabled>Disabled</button></div>
+    </div>
+  </div>
+  <p class="note" data-t="rules"></p>
+</div></section>
+
+<script>
+{
+const T={
+fr:{title:"DOCUAI — direction d'interface",lede:"Maquette interactive basée sur la spec v2.0 : espace documentaire en trois zones, tableau de bord, jetons de design. Cliquez sur une citation [1] pour ouvrir la page source.",mydocs:"Mes documents",import:"+ Importer PDF / DOCX",assistant:"Assistant IA",q:"Qu'est-ce que la loi d'Ohm ?",nosrc:"Question hors-sujet → « Aucune source pertinente trouvée dans vos documents. »",ph:"Posez une question sur vos documents…",send:"Envoyer",prov:"Routage rag_answer : Anthropic · claude-sonnet · sans bascule automatique",note1:"Gauche : bibliothèque avec statuts de pipeline. Centre : lecteur paginé. Droite : réponses avec citations numérotées liées aux fragments.",dash:"Tableau de bord",goal:"Objectif du jour",due:"Flashcards à réviser",due2:"FSRS · échéance aujourd'hui",mastery:"Maîtrise globale",mastery2:"+6 pts cette semaine",exam:"Examen d'électronique",deficit:"Déficit : 140 min à répartir",today:"Séances du jour",fcard:"Révision FSRS",fq:"Quelle relation lie U, R et I ?",fsrc:"Source : Électronique L1.pdf · p. 12",sample:"Données d'exemple.",tokens:"Jetons de design",type:"Typographie",states:"Statuts et boutons",rules:"Règles : contraste WCAG AA, cibles 44 px, focus visible, RTL via dir/propriétés logiques, mode sombre par light-dark(), icônes SVG uniquement.",
+nav:["Tableau de bord","Mes documents","Assistant IA","Mes cours","Exercices","Flashcards","Planificateur","Analytics","Fournisseurs IA","Paramètres"],
+ses:[["09:00","Leçon : lois de Kirchhoff","25 min"],["14:30","Exercices niveau 3","20 min"],["20:00","Flashcards (18)","15 min"]],
+ans:"La loi d'Ohm établit que la tension aux bornes d'un conducteur est proportionnelle au courant : U = R × I <button class=cite data-p=12>1</button>. La résistance s'exprime en ohms <button class=cite data-p=13>2</button>.<div class=src>[1] Électronique L1.pdf · p. 12 · §2.1 &nbsp; [2] p. 13</div>",
+pg:{12:["2.1 Loi d'Ohm","Pour un conducteur ohmique, <mark>la tension U est proportionnelle à l'intensité I : U = R·I</mark>, où R désigne la résistance. Cette relation reste valable tant que la température est constante."],13:["2.2 Unités","<mark>La résistance R s'exprime en ohms (Ω)</mark>, la tension en volts et l'intensité en ampères. Un ohm correspond à un volt par ampère."]},page:"Page"},
+en:{title:"DOCUAI — interface direction",lede:"Interactive mock-up based on spec v2.0: three-pane document workspace, dashboard, design tokens. Click a [1] citation to open the source page.",mydocs:"My documents",import:"+ Import PDF / DOCX",assistant:"AI assistant",q:"What is Ohm's law?",nosrc:"Off-topic question → “No relevant source found in your documents.”",ph:"Ask about your documents…",send:"Send",prov:"rag_answer route: Anthropic · claude-sonnet · no silent fallback",note1:"Left: library with pipeline status. Centre: paged reader. Right: answers with numbered citations linked to chunks.",dash:"Dashboard",goal:"Today's goal",due:"Flashcards due",due2:"FSRS · due today",mastery:"Overall mastery",mastery2:"+6 pts this week",exam:"Electronics exam",deficit:"Deficit: 140 min to schedule",today:"Today's sessions",fcard:"FSRS review",fq:"How are U, R and I related?",fsrc:"Source: Electronics L1.pdf · p. 12",sample:"Sample data.",tokens:"Design tokens",type:"Typography",states:"Statuses and buttons",rules:"Rules: WCAG AA contrast, 44px targets, visible focus, RTL via dir and logical properties, dark mode via light-dark(), SVG icons only.",
+nav:["Dashboard","My documents","AI assistant","My courses","Exercises","Flashcards","Planner","Analytics","AI providers","Settings"],
+ses:[["09:00","Lesson: Kirchhoff's laws","25 min"],["14:30","Level 3 exercises","20 min"],["20:00","Flashcards (18)","15 min"]],
+ans:"Ohm's law states that the voltage across a conductor is proportional to the current: U = R × I <button class=cite data-p=12>1</button>. Resistance is measured in ohms <button class=cite data-p=13>2</button>.<div class=src>[1] Electronics L1.pdf · p. 12 · §2.1 &nbsp; [2] p. 13</div>",
+pg:{12:["2.1 Ohm's law","For an ohmic conductor, <mark>the voltage U is proportional to the current I: U = R·I</mark>, where R is the resistance. This holds while temperature stays constant."],13:["2.2 Units","<mark>Resistance R is measured in ohms (Ω)</mark>, voltage in volts and current in amperes. One ohm is one volt per ampere."]},page:"Page"},
+ar:{title:"DOCUAI — اتجاه الواجهة",lede:"نموذج تفاعلي مبني على المواصفات 2.0: مساحة مستندات بثلاث مناطق، لوحة تحكم، ورموز التصميم. انقر على الإحالة [1] لفتح الصفحة المصدر.",mydocs:"مستنداتي",import:"+ استيراد PDF / DOCX",assistant:"المساعد الذكي",q:"ما هو قانون أوم؟",nosrc:"سؤال خارج الموضوع ← «لم يُعثر على مصدر مناسب في مستنداتك.»",ph:"اطرح سؤالاً حول مستنداتك…",send:"إرسال",prov:"توجيه rag_answer: Anthropic · claude-sonnet · دون تحويل تلقائي",note1:"اليمين: المكتبة مع حالة المعالجة. الوسط: القارئ. اليسار: إجابات بإحالات مرقّمة مرتبطة بالمقاطع.",dash:"لوحة التحكم",goal:"هدف اليوم",due:"بطاقات للمراجعة",due2:"FSRS · مستحقة اليوم",mastery:"الإتقان العام",mastery2:"+6 نقاط هذا الأسبوع",exam:"امتحان الإلكترونيات",deficit:"عجز: 140 دقيقة للتوزيع",today:"حصص اليوم",fcard:"مراجعة FSRS",fq:"ما العلاقة بين U وR وI؟",fsrc:"المصدر: الإلكترونيات L1.pdf · ص 12",sample:"بيانات تجريبية.",tokens:"رموز التصميم",type:"الخطوط",states:"الحالات والأزرار",rules:"القواعد: تباين WCAG AA، أهداف 44 بكسل، تركيز مرئي، اتجاه RTL عبر dir والخصائص المنطقية، الوضع الداكن، أيقونات SVG فقط.",
+nav:["لوحة التحكم","مستنداتي","المساعد الذكي","دروسي","التمارين","البطاقات","المخطط","التحليلات","مزودو الذكاء","الإعدادات"],
+ses:[["09:00","درس: قوانين كيرشوف","25 د"],["14:30","تمارين المستوى 3","20 د"],["20:00","بطاقات (18)","15 د"]],
+ans:"ينص قانون أوم على أن الجهد بين طرفي الموصل يتناسب مع التيار: U = R × I <button class=cite data-p=12>1</button>. تُقاس المقاومة بالأوم <button class=cite data-p=13>2</button>.<div class=src>[1] الإلكترونيات L1.pdf · ص 12 · §2.1 &nbsp; [2] ص 13</div>",
+pg:{12:["2.1 قانون أوم","في الموصل الأومي، <mark>يتناسب الجهد U مع شدة التيار I: U = R·I</mark>، حيث R المقاومة. تبقى العلاقة صحيحة ما دامت الحرارة ثابتة."],13:["2.2 الوحدات","<mark>تُقاس المقاومة R بالأوم (Ω)</mark>، والجهد بالفولت، والشدة بالأمبير."]},page:"صفحة"}};
+const icons=["M3 12l9-8 9 8v8H3z","M6 3h9l4 4v14H6z","M4 5h16v11H8l-4 4z","M4 5h7v14H4zM13 5h7v14h-7z","M9 11l3 3 8-8M4 12v7h16","M4 6h12v14H4zM8 3h12v14","M4 5h16v15H4zM4 10h16M9 3v4M15 3v4","M4 20V10M10 20V4M16 20v-7","M12 3l8 4v6c0 4-4 7-8 8-4-1-8-4-8-8V7z","M12 8a4 4 0 100 8 4 4 0 000-8z"];
+const docs=[["pdf","Électronique L1.pdf","c-ok","indexed"],["docx","Notes Kirchhoff.docx","c-run","embedding"],["pdf","Annales 2025.pdf","c-bad","OCR_DISABLED"]];
+const sw=[["Navy","#111827"],["Primary","#2563EB"],["Secondary","#64748B"],["Background","#F8FAFC"],["Success","#16A34A"],["Warning","#D97706"],["Danger","#DC2626"]];
+const $=s=>document.querySelector(s);let L="fr",P=12,sel=0;
+document.getElementById('sw').innerHTML=sw.map(([n,h])=>`<div><span style="background:${h}"></span><p><b>${n}</b><br>${h}</p></div>`).join('');
+function page(p,hot){P=p;const t=T[L].pg[p];$('#page').innerHTML=`<h3>${t[0]}</h3><p>${t[1]}</p>`;$('#pgnum').textContent=`${T[L].page} ${p} / 48`;
+ if(hot){const m=$('#page mark');m.classList.add('hot');setTimeout(()=>m.classList.remove('hot'),900)}}
+function docsR(){$('#docs').innerHTML=docs.map(([k,n,c,s],i)=>`<div class=doc role=option tabindex=0 aria-selected=${i==sel} data-i=${i}><span class="ic ${k}">${k.toUpperCase()}</span><div><div>${n}</div><span class="chip ${c}">${s}</span></div></div>`).join('');$('#pgname').textContent=docs[sel][1]}
+function render(){const t=T[L];document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);$('#qq').placeholder=t.ph;
+ $('#navlinks').innerHTML=t.nav.map((n,i)=>`<a href="#" ${i==1?'aria-current=page':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="${icons[i]}"/></svg><span>${n}</span></a>`).join('');
+ $('#answer').innerHTML=t.ans;$('#sessions').innerHTML=t.ses.map(s=>`<div class=row><span><b>${s[0]}</b> · ${s[1]}</span><b>${s[2]}</b></div>`).join('');
+ docsR();page(P);document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==L))}
+document.addEventListener('click',e=>{const c=e.target.closest('.cite');if(c){page(+c.dataset.p,1);return}
+ const l=e.target.closest('[data-l]');if(l){L=l.dataset.l;render();return}
+ const d=e.target.closest('.doc');if(d){sel=+d.dataset.i;docsR()}
+ if(e.target.closest('.nav a'))e.preventDefault()});
+document.addEventListener('keydown',e=>{const d=e.target.closest&&e.target.closest('.doc');if(d&&(e.key=='Enter'||e.key==' ')){e.preventDefault();d.click()}});
+render();
+}
+</script>
+</body>
+</html>
