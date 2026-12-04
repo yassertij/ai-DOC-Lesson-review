@@ -12,3 +12,4 @@ graphify-out/
 *.tsbuildinfo
 next-env.d.ts
 *.db
+.storage/

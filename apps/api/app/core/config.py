@@ -21,6 +21,20 @@ class Settings(BaseSettings):
     # Spec §11.4: stricter limit on auth routes, per IP per minute.
     auth_rate_per_minute: int = 20
 
+    # Spec §4.2 / §11.3 / §11.2
+    master_key: str = ""  # base64, 32 bytes
+    master_key_version: int = 1
+    storage_dir: str = (API_DIR / "storage").as_posix()
+    max_file_mb: int = 25
+    max_pdf_pages: int = 500
+    max_in_flight_per_user: int = 20
+    zip_max_entries: int = 1000
+    zip_max_uncompressed_mb: int = 100
+    zip_max_ratio: int = 100
+    download_url_seconds: int = 300
+    # "inline": API runs processing in a background task; "external": a worker process does.
+    worker_mode: str = "inline"
+
     @property
     def is_dev(self) -> bool:
         return self.env in ("development", "test")

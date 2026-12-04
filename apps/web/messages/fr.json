@@ -8,5 +8,12 @@
     "verified": "Adresse vérifiée. Vous pouvez vous connecter.", "resetDone": "Mot de passe modifié. Toutes vos sessions ont été fermées.",
     "errors": { "401": "E-mail ou mot de passe incorrect.", "423": "Compte verrouillé 15 minutes après 5 échecs.", "429": "Trop de tentatives. Réessayez dans une minute.", "400": "Lien invalide ou expiré.", "422": "Vérifiez les champs.", "default": "Une erreur est survenue." }
   },
-  "dash": { "hello": "Bonjour", "unverified": "Vérifiez votre adresse e-mail pour activer les fonctions IA.", "sessions": "Sessions actives", "current": "cet appareil", "revoke": "Révoquer", "logoutAll": "Déconnecter tous les appareils", "logout": "Se déconnecter" }
+  "dash": { "hello": "Bonjour", "unverified": "Vérifiez votre adresse e-mail pour activer les fonctions IA.", "sessions": "Sessions actives", "current": "cet appareil", "revoke": "Révoquer", "logoutAll": "Déconnecter tous les appareils", "logout": "Se déconnecter", "documents": "Mes documents", "back": "Tableau de bord" },
+  "docs": {
+    "title": "Mes documents", "drop": "Glissez vos fichiers ici ou choisissez-les", "limits": "PDF ou DOCX, 25 Mo maximum par fichier.",
+    "empty": "Aucun document pour l'instant.", "download": "Télécharger", "delete": "Supprimer", "confirmDelete": "Supprimer « {name} » et toutes ses versions ? Cette action est définitive.",
+    "page": "Page", "noPages": "Aucun texte extrait pour l'instant.",
+    "status": { "uploaded": "En attente", "scanning": "Vérification", "extracting": "Extraction", "extracted": "Prêt" },
+    "errors": { "PASSWORD_PROTECTED": "Protégé par mot de passe", "CORRUPTED": "Fichier endommagé", "OCR_DISABLED": "PDF scanné : OCR désactivé", "UNSUPPORTED_TYPE": "Format non pris en charge (PDF ou DOCX)", "ARCHIVE_TOO_LARGE": "Archive trop volumineuse ou suspecte", "TOO_MANY_PAGES": "Plus de 500 pages", "EMPTY_DOCUMENT": "Document vide", "INTERNAL_ERROR": "Erreur de traitement", "default": "Échec de l'import" }
+  }
 }

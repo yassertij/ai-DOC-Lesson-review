@@ -3,6 +3,9 @@ import os
 # Must be set before the app is imported. CI points TEST_DATABASE_URL at Postgres.
 os.environ["DATABASE_URL"] = os.environ.get("TEST_DATABASE_URL", "sqlite:///./test.db")
 os.environ["ENV"] = "test"
+os.environ["MASTER_KEY"] = "dGVzdC1tYXN0ZXIta2V5LTMyLWJ5dGVzLWxvbmctISE="  # test-only, 32 bytes
+os.environ["STORAGE_DIR"] = os.path.join(os.path.dirname(__file__), ".storage")
+os.environ["WORKER_MODE"] = "inline"
 
 import re  # noqa: E402
 
