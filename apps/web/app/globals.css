@@ -19,12 +19,15 @@ main.wide { max-width: 720px; }
 h1 { font-size: 28px; margin: 0 0 20px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
 label { display: block; font-weight: 500; margin: 14px 0 4px; }
-input { width: 100%; font: inherit; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); }
+input, textarea, select { display: block; width: 100%; font: inherit; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); }
 .hint { font-size: 13px; color: var(--mute); margin: 4px 0 0; }
 button, .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--pri); color: var(--on-pri); font: 600 15px system-ui, sans-serif; cursor: pointer; text-decoration: none; }
-button.ghost { background: none; color: var(--ink); border: 1px solid var(--line); }
+.ghost, button.ghost { background: none; color: var(--ink); border: 1px solid var(--line); }
 button:disabled { opacity: .6; cursor: wait; }
 form button[type=submit] { width: 100%; margin-top: 20px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+input[type=checkbox], input[type=radio] { display: inline-block; width: auto; min-height: 0; }
+textarea { padding: 10px 12px; }
 :focus-visible { outline: 3px solid var(--pri); outline-offset: 2px; }
 .msg { margin-top: 14px; padding: 10px 12px; border-radius: 10px; font-size: 14px; }
 .msg.err { background: color-mix(in srgb, var(--bad) 12%, transparent); color: var(--bad); }

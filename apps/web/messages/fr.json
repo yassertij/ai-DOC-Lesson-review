@@ -40,7 +40,10 @@
     "back": "Tableau de bord",
     "ai": "Fournisseurs d'IA",
     "chat": "Assistant",
-    "courses": "Mes cours"
+    "courses": "Mes cours",
+    "cards": "Flashcards",
+    "planner": "Planning",
+    "progress": "Progression"
   },
   "docs": {
     "title": "Mes documents",
@@ -232,5 +235,88 @@
     "training": "Entraînement",
     "exam": "Examen (15 min)",
     "working": "Génération…"
+  },
+  "rev": {
+    "cards": "Flashcards",
+    "due": "À réviser",
+    "noneDue": "Aucune carte à réviser pour l'instant.",
+    "show": "Voir la réponse",
+    "rate": "Évaluer",
+    "ratings": [
+      "À revoir",
+      "Difficile",
+      "Bien",
+      "Facile"
+    ],
+    "add": "Ajouter une carte",
+    "front": "Recto",
+    "back": "Verso",
+    "ankiHint": "Fichier texte séparé par des tabulations (Recto, Verso, Tags), compatible Anki.",
+    "export": "Exporter",
+    "import": "Importer",
+    "imported": "Cartes importées",
+    "planner": "Planning de révision",
+    "reminder": "Aujourd'hui : {min} min de révision prévues.",
+    "dismiss": "OK",
+    "newPlan": "Nouveau planning",
+    "examDate": "Date de l'examen",
+    "daily": "Minutes par jour",
+    "days": "Jours disponibles",
+    "weekdays": [
+      "Lun",
+      "Mar",
+      "Mer",
+      "Jeu",
+      "Ven",
+      "Sam",
+      "Dim"
+    ],
+    "generate": "Générer",
+    "deficit": "Temps insuffisant : il manque {min} minutes avant l'examen.",
+    "optionMore": "Option 1 : passer à {min} minutes par jour.",
+    "optionScope": "Option 2 : réduire le périmètre ({n} leçons non couvertes).",
+    "applyMore": "Augmenter le temps quotidien",
+    "regenerate": "Régénérer",
+    "edited": "modifiée",
+    "status": {
+      "planned": "Prévue",
+      "done": "Faite",
+      "skipped": "Sautée",
+      "missed": "Manquée"
+    },
+    "activity": {
+      "study": "Étude",
+      "exercises": "Exercices",
+      "review": "Révision",
+      "flashcards": "Flashcards"
+    },
+    "mark": {
+      "done": "Fait",
+      "skipped": "Sauter"
+    },
+    "progress": "Progression",
+    "stats": "{a} réponses · {r} révisions de cartes · {d} cartes à réviser · {m} erreurs ouvertes",
+    "weak": "Points faibles",
+    "noWeak": "Aucun point faible détecté.",
+    "mistakes": "Carnet d'erreurs",
+    "filter": "Afficher",
+    "mstatus": {
+      "open": "Ouvertes",
+      "reviewed": "Revues",
+      "resolved": "Corrigées",
+      "all": "Toutes"
+    },
+    "noMistakes": "Aucune erreur.",
+    "cat": {
+      "not_answered": "Sans réponse",
+      "format": "Format",
+      "calculation": "Calcul",
+      "partial": "Partiellement juste",
+      "concept": "Notion"
+    },
+    "yours": "Votre réponse",
+    "expected": "Attendu",
+    "toLesson": "Revoir la leçon",
+    "markReviewed": "Marquer comme revue"
   }
 }

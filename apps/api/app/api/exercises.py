@@ -13,6 +13,7 @@ from app.api.learning import own_course, own_lesson
 from app.db import get_db
 from app.exercises import assessment as asm
 from app.exercises import engine
+from app.revision import progress
 from app.models import Assessment, Exercise, ExerciseAttempt, aware, now
 
 router = APIRouter(tags=["exercises"])
@@ -132,9 +133,10 @@ def submit(exercise_id: uuid.UUID, body: SubmitIn, c: Current = Depends(current)
         score, fb = ai_errors(engine.grade, db, c.user.id, ex, body.answer, asm.course_lang(db, ex))
     except ValueError as e:
         raise HTTPException(502, str(e))
-    db.add(ExerciseAttempt(exercise_id=ex.id, user_id=c.user.id, answer={"value": body.answer},
-                           score=score, feedback=fb))
-    db.commit()
+    t = ExerciseAttempt(exercise_id=ex.id, user_id=c.user.id, answer={"value": body.answer},
+                        score=score, feedback=fb)
+    db.add(t)
+    progress.record(db, c.user.id, ex, t)
     return fb
 
 

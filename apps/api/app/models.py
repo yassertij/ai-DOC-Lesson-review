@@ -1,8 +1,8 @@
 """Phase 1 tables (spec §7.1). Every user-owned row cascades on user delete."""
 import uuid
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
-from sqlalchemy import (JSON, CheckConstraint, DateTime, ForeignKey, Integer, LargeBinary, String,
+from sqlalchemy import (JSON, Boolean, CheckConstraint, Date, DateTime, Index, ForeignKey, Integer, LargeBinary, String,
                         Text, UniqueConstraint, Uuid)
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -372,3 +372,103 @@ class ExerciseAttempt(Base):
     score: Mapped[float] = mapped_column()
     feedback: Mapped[dict] = mapped_column(JSON)
     created_at: Mapped[datetime] = mapped_column(TS, default=now)
+
+
+# ---------- Phase 7: revision engine (spec §4.7, §4.8, §7.1) ----------
+
+class Flashcard(Base):
+    __tablename__ = "flashcards"
+    __table_args__ = (Index("ix_flashcards_user_due", "user_id", "due_at"),)
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(UserFK())
+    lesson_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("lessons.id", ondelete="SET NULL"), index=True)
+    question: Mapped[str] = mapped_column(Text)
+    answer: Mapped[str] = mapped_column(Text)
+    explanation: Mapped[str | None] = mapped_column(Text)
+    tags: Mapped[str | None] = mapped_column(String(500))
+    source_metadata: Mapped[dict | None] = mapped_column(JSON)  # page, quote
+    fsrs_state: Mapped[dict] = mapped_column(JSON)  # fsrs.Card.to_dict()
+    due_at: Mapped[datetime] = mapped_column(TS)
+    created_at: Mapped[datetime] = mapped_column(TS, default=now)
+
+
+class FlashcardReview(Base):
+    __tablename__ = "flashcard_reviews"
+    __table_args__ = (CheckConstraint("rating between 1 and 4", name="ck_review_rating"),)
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    flashcard_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("flashcards.id", ondelete="CASCADE"), index=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(UserFK(), index=True)
+    rating: Mapped[int] = mapped_column(Integer)
+    reviewed_at: Mapped[datetime] = mapped_column(TS, default=now)
+    elapsed_days: Mapped[int] = mapped_column(Integer, default=0)
+
+
+class StudyPlan(Base):
+    __tablename__ = "study_plans"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(UserFK(), index=True)
+    course_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("courses.id", ondelete="CASCADE"), index=True)
+    exam_date: Mapped[date] = mapped_column(Date)
+    daily_minutes: Mapped[int] = mapped_column(Integer)
+    settings: Mapped[dict] = mapped_column(JSON)  # weekdays, priority lessons, level, target
+    status: Mapped[str] = mapped_column(String(16), default="ok")  # ok | insufficient_time
+    deficit_minutes: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column(TS, default=now)
+
+
+class StudySession(Base):
+    __tablename__ = "study_sessions"
+    __table_args__ = (Index("ix_study_sessions_user_time", "user_id", "scheduled_at"),)
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    study_plan_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("study_plans.id", ondelete="CASCADE"), index=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(UserFK())
+    lesson_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("lessons.id", ondelete="SET NULL"))
+    scheduled_at: Mapped[datetime] = mapped_column(TS)
+    duration_minutes: Mapped[int] = mapped_column(Integer)
+    activity_type: Mapped[str] = mapped_column(String(16))  # study | exercises | review | flashcards
+    status: Mapped[str] = mapped_column(String(16), default="planned")  # planned|done|skipped|missed
+    manually_edited: Mapped[bool] = mapped_column(Boolean, default=False)
+
+
+class UserProgress(Base):
+    __tablename__ = "user_progress"
+    __table_args__ = (UniqueConstraint("user_id", "lesson_id", name="uq_progress_lesson"),
+                      CheckConstraint("mastery_score between 0 and 1", name="ck_mastery"))
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(UserFK(), index=True)
+    course_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("courses.id", ondelete="CASCADE"), index=True)
+    lesson_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("lessons.id", ondelete="CASCADE"))
+    mastery_score: Mapped[float] = mapped_column(default=0.0)
+    attempts_count: Mapped[int] = mapped_column(Integer, default=0)
+    last_activity_at: Mapped[datetime] = mapped_column(TS, default=now)
+
+
+class UserMistake(Base):
+    __tablename__ = "user_mistakes"
+    __table_args__ = (
+        CheckConstraint("error_category in ('not_answered','format','calculation','partial','concept')",
+                        name="ck_mistake_category"),
+        CheckConstraint("correction_status in ('open','reviewed','resolved')", name="ck_mistake_status"),
+    )
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(UserFK(), index=True)
+    exercise_attempt_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("exercise_attempts.id", ondelete="CASCADE"), index=True)
+    error_category: Mapped[str] = mapped_column(String(16))
+    explanation: Mapped[str | None] = mapped_column(Text)
+    correction_status: Mapped[str] = mapped_column(String(16), default="open")
+
+
+class UserNotification(Base):
+    __tablename__ = "user_notifications"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(UserFK(), index=True)
+    study_plan_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("study_plans.id", ondelete="CASCADE"), index=True)
+    title: Mapped[str] = mapped_column(String(300))
+    content: Mapped[str] = mapped_column(Text)
+    scheduled_at: Mapped[datetime] = mapped_column(TS)
+    status: Mapped[str] = mapped_column(String(16), default="pending")  # pending | read

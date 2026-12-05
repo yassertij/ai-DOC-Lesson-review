@@ -40,7 +40,10 @@
     "back": "Dashboard",
     "ai": "AI providers",
     "chat": "Assistant",
-    "courses": "My courses"
+    "courses": "My courses",
+    "cards": "Flashcards",
+    "planner": "Planner",
+    "progress": "Progress"
   },
   "docs": {
     "title": "My documents",
@@ -232,5 +235,88 @@
     "training": "Training",
     "exam": "Exam (15 min)",
     "working": "Generating…"
+  },
+  "rev": {
+    "cards": "Flashcards",
+    "due": "Due",
+    "noneDue": "No card due right now.",
+    "show": "Show answer",
+    "rate": "Rate",
+    "ratings": [
+      "Again",
+      "Hard",
+      "Good",
+      "Easy"
+    ],
+    "add": "Add card",
+    "front": "Front",
+    "back": "Back",
+    "ankiHint": "Tab-separated text file (Front, Back, Tags), Anki compatible.",
+    "export": "Export",
+    "import": "Import",
+    "imported": "Cards imported",
+    "planner": "Revision planner",
+    "reminder": "Today: {min} min of revision planned.",
+    "dismiss": "OK",
+    "newPlan": "New plan",
+    "examDate": "Exam date",
+    "daily": "Minutes per day",
+    "days": "Available days",
+    "weekdays": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "generate": "Generate",
+    "deficit": "Not enough time: {min} minutes are missing before the exam.",
+    "optionMore": "Option 1: study {min} minutes a day.",
+    "optionScope": "Option 2: reduce the scope ({n} lessons not covered).",
+    "applyMore": "Increase daily time",
+    "regenerate": "Regenerate",
+    "edited": "edited",
+    "status": {
+      "planned": "Planned",
+      "done": "Done",
+      "skipped": "Skipped",
+      "missed": "Missed"
+    },
+    "activity": {
+      "study": "Study",
+      "exercises": "Exercises",
+      "review": "Review",
+      "flashcards": "Flashcards"
+    },
+    "mark": {
+      "done": "Done",
+      "skipped": "Skip"
+    },
+    "progress": "Progress",
+    "stats": "{a} answers · {r} card reviews · {d} cards due · {m} open mistakes",
+    "weak": "Weak topics",
+    "noWeak": "No weak topic detected.",
+    "mistakes": "Mistakes notebook",
+    "filter": "Show",
+    "mstatus": {
+      "open": "Open",
+      "reviewed": "Reviewed",
+      "resolved": "Fixed",
+      "all": "All"
+    },
+    "noMistakes": "No mistakes.",
+    "cat": {
+      "not_answered": "No answer",
+      "format": "Format",
+      "calculation": "Calculation",
+      "partial": "Partly right",
+      "concept": "Concept"
+    },
+    "yours": "Your answer",
+    "expected": "Expected",
+    "toLesson": "Back to the lesson",
+    "markReviewed": "Mark as reviewed"
   }
 }

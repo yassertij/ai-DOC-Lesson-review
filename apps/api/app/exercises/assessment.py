@@ -11,6 +11,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.exercises import engine
+from app.revision import progress
 from app.models import (Assessment, AssessmentItem, Course, CourseModule, Exercise, ExerciseAttempt,
                         Lesson, aware, now)
 
@@ -82,8 +83,11 @@ def answer(db: Session, uid: uuid.UUID, a: Assessment, ex_id: uuid.UUID, value, 
     if prev and a.mode != "learning":
         prev.answer, prev.score, prev.feedback, prev.created_at = {"value": value}, score, fb, now()
     else:  # learning keeps every try
-        db.add(ExerciseAttempt(exercise_id=ex.id, user_id=uid, assessment_id=a.id,
-                               answer={"value": value}, score=score, feedback=fb))
+        t = ExerciseAttempt(exercise_id=ex.id, user_id=uid, assessment_id=a.id,
+                            answer={"value": value}, score=score, feedback=fb)
+        db.add(t)
+        if a.mode == "learning":
+            progress.record(db, uid, ex, t)
     db.commit()
     if a.mode == "learning":
         return {"saved": True, "feedback": fb, "hints": ex.solution.get("hints", [])}
@@ -94,6 +98,10 @@ def finish(db: Session, a: Assessment, at=None) -> Assessment:
     if a.status != "completed":
         a.status, a.ended_at = "completed", at or now()
         db.commit()
+        if a.mode != "learning":  # final answers only count once the session is over
+            exs = {e.id: e for e in items(db, a)}
+            for t in db.scalars(select(ExerciseAttempt).where(ExerciseAttempt.assessment_id == a.id)):
+                progress.record(db, a.user_id, exs[t.exercise_id], t)
     return a
 
 
