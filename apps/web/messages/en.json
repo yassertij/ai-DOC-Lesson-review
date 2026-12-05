@@ -194,5 +194,43 @@
     "questions": "Comprehension questions",
     "sources": "Document sources",
     "backCourse": "Back to course"
+  },
+  "ex": {
+    "true": "True",
+    "false": "False",
+    "blank": "Blank",
+    "result": "Result",
+    "yourAnswer": "Your answer",
+    "correct": "Correct",
+    "score": "Score",
+    "notAnswered": "No answer.",
+    "unreadable": "Unreadable number.",
+    "expected": "Expected answer",
+    "closed": "The assessment is over.",
+    "modes": {
+      "learning": "Learning",
+      "training": "Training",
+      "exam": "Exam"
+    },
+    "timeLeft": "Time left",
+    "intro": {
+      "learning": "Feedback after each answer, hints available.",
+      "training": "Feedback at the end.",
+      "exam": "Shuffled, timed, submitted automatically when time runs out."
+    },
+    "start": "Start",
+    "level": "Level",
+    "update": "Update",
+    "validate": "Check",
+    "hint": "Hint",
+    "report": "Report",
+    "reportConfirm": "Report this exercise as wrong?",
+    "saved": "Answer saved.",
+    "submit": "Finish",
+    "submitConfirm": "Finish and see the result?",
+    "quiz": "Quiz",
+    "training": "Training",
+    "exam": "Exam (15 min)",
+    "working": "Generating…"
   }
 }

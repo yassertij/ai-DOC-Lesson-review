@@ -9,7 +9,7 @@ from sqlalchemy import select, update
 from app.ai import gateway
 from app.db import SessionLocal
 from app.main import app
-from app.models import Course, CourseModule, Lesson, User
+from app.models import Assessment, AssessmentItem, Course, CourseModule, Exercise, Lesson, User
 from tests import files
 
 X = str(uuid.uuid4())
@@ -45,7 +45,7 @@ PUBLIC = {"/api/v1/health", "/api/v1/docs", "/api/v1/openapi.json", "/docs/oauth
 
 def fill(path: str, ids: dict[str, str] | None = None) -> str:
     path = path.replace("{task_type}", "rag_answer")
-    for k in ("session_id", "doc_id", "folder_id", "provider_id", "conversation_id", "course_id", "lesson_id"):
+    for k in ("session_id", "doc_id", "folder_id", "provider_id", "conversation_id", "course_id", "lesson_id", "exercise_id", "assessment_id"):
         path = path.replace("{" + k + "}", (ids or {}).get(k, X))
     return path
 
@@ -73,7 +73,7 @@ def test_cannot_touch_other_users_objects(alice, bob):
     for method, path in PRIVATE:
         if "{" not in path:
             continue
-        kw = ({"json": {"level": "intermediate", "title": "x"}} if path.endswith(("/summarize", "/explain", "/reformulate", "/modules"))
+        kw = ({"json": {"level": "intermediate", "title": "x", "answer": True, "exercise_id": exercise_id}} if path.endswith(("/summarize", "/explain", "/reformulate", "/modules", "/quiz", "/submit", "/report", "/start", "/answer"))
               else body.get(method, {}))
         r = getattr(alice, method)(fill(path, ids), **kw)
         assert r.status_code == 404, (method, path, r.status_code)

@@ -194,5 +194,43 @@
     "questions": "Questions de compréhension",
     "sources": "Sources du document",
     "backCourse": "Retour au cours"
+  },
+  "ex": {
+    "true": "Vrai",
+    "false": "Faux",
+    "blank": "Trou",
+    "result": "Résultat",
+    "yourAnswer": "Votre réponse",
+    "correct": "Correct",
+    "score": "Score",
+    "notAnswered": "Pas de réponse.",
+    "unreadable": "Nombre illisible.",
+    "expected": "Réponse attendue",
+    "closed": "L'évaluation est terminée.",
+    "modes": {
+      "learning": "Apprentissage",
+      "training": "Entraînement",
+      "exam": "Examen"
+    },
+    "timeLeft": "Temps restant",
+    "intro": {
+      "learning": "Correction après chaque réponse, indices disponibles.",
+      "training": "Correction à la fin.",
+      "exam": "Ordre aléatoire, chronométré, soumis automatiquement à la fin du temps."
+    },
+    "start": "Commencer",
+    "level": "Niveau",
+    "update": "Modifier",
+    "validate": "Valider",
+    "hint": "Indice",
+    "report": "Signaler",
+    "reportConfirm": "Signaler cet exercice comme erroné ?",
+    "saved": "Réponse enregistrée.",
+    "submit": "Terminer",
+    "submitConfirm": "Terminer et voir le résultat ?",
+    "quiz": "Quiz",
+    "training": "Entraînement",
+    "exam": "Examen (15 min)",
+    "working": "Génération…"
   }
 }

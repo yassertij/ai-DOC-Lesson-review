@@ -1,4 +1,4 @@
-"""Learning routes (spec §8.5). The quiz route arrives with the exercise validation chain (Phase 6)."""
+"""Learning routes (spec §8.5). The lesson quiz lives in app.api.exercises."""
 import uuid
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException

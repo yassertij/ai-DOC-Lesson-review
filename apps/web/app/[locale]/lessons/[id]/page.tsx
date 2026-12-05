@@ -69,6 +69,19 @@ export default function LessonPage() {
               const v = await api<{ id: string }>(`/lessons/${id}/reformulate`, { level });
               router.push(`/${locale}/lessons/${v.id}`);
             })}>{t.reformulate}</button>
+            <button disabled={busy} onClick={() => act(async () => {
+              router.push(`/${locale}/assessments/${(await api<{ id: string }>(`/lessons/${id}/quiz`, {})).id}`);
+            })}>{m.ex.quiz}</button>
+            {(["training", "exam"] as const).map((mode) => (
+              <button key={mode} className="ghost" disabled={busy} onClick={() => act(async () => {
+                const body = { mode, lesson_id: id, ...(mode === "exam" ? { duration_seconds: 900 } : {}) };
+                const a = await api<{ id: string }>("/assessments", body).catch(async (e) => {
+                  if (!(e instanceof ApiError && e.message === "NO_EXERCISES")) throw e;
+                  await api("/exercises/generate", { lesson_id: id });
+                  return api<{ id: string }>("/assessments", body);
+                });
+                router.push(`/${locale}/assessments/${a.id}`);
+              })}>{m.ex[mode]}</button>))}
           </span>
         </div>
         {busy && <p className="hint" aria-live="polite">{m.chat.working}</p>}

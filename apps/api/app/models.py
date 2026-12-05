@@ -314,3 +314,61 @@ class LessonSource(Base):
     page_number: Mapped[int] = mapped_column(Integer)
     section_title: Mapped[str | None] = mapped_column(String(300))
     quote: Mapped[str] = mapped_column(Text)
+
+
+class Exercise(Base):
+    __tablename__ = "exercises"
+    __table_args__ = (
+        CheckConstraint("difficulty between 1 and 5", name="ck_exercise_difficulty"),
+        CheckConstraint("validation_status in ('draft','validated','rejected','reported')",
+                        name="ck_exercise_status"),
+    )
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(UserFK(), index=True)
+    lesson_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("lessons.id", ondelete="CASCADE"), index=True)
+    statement: Mapped[str] = mapped_column(Text)
+    solution: Mapped[dict] = mapped_column(JSON)  # answer, correction, hints, criteria, skill...
+    difficulty: Mapped[int] = mapped_column(Integer)
+    exercise_type: Mapped[str] = mapped_column(String(16))
+    validation_status: Mapped[str] = mapped_column(String(16), default="draft", index=True)
+    source_metadata: Mapped[dict | None] = mapped_column(JSON)  # sources, rejection reason
+    created_at: Mapped[datetime] = mapped_column(TS, default=now)
+
+
+class Assessment(Base):
+    __tablename__ = "assessments"
+    __table_args__ = (CheckConstraint("mode in ('learning','training','exam')", name="ck_assessment_mode"),)
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(UserFK(), index=True)
+    mode: Mapped[str] = mapped_column(String(16))
+    duration_seconds: Mapped[int | None] = mapped_column(Integer)
+    started_at: Mapped[datetime | None] = mapped_column(TS)
+    deadline_at: Mapped[datetime | None] = mapped_column(TS)  # fixed at start (spec §4.9)
+    ended_at: Mapped[datetime | None] = mapped_column(TS)
+    status: Mapped[str] = mapped_column(String(16), default="created")  # created|in_progress|completed
+    scoring_rules: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(TS, default=now)
+
+
+class AssessmentItem(Base):
+    __tablename__ = "assessment_items"
+    assessment_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("assessments.id", ondelete="CASCADE"), primary_key=True)
+    position: Mapped[int] = mapped_column(Integer, primary_key=True)
+    exercise_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("exercises.id", ondelete="CASCADE"))
+
+
+class ExerciseAttempt(Base):
+    __tablename__ = "exercise_attempts"
+    __table_args__ = (CheckConstraint("score between 0 and 1", name="ck_attempt_score"),)
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    exercise_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("exercises.id", ondelete="CASCADE"), index=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(UserFK(), index=True)
+    assessment_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("assessments.id", ondelete="CASCADE"), index=True)
+    answer: Mapped[dict] = mapped_column(JSON)
+    score: Mapped[float] = mapped_column()
+    feedback: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(TS, default=now)
