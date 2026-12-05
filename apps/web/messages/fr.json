@@ -318,5 +318,34 @@
     "expected": "Attendu",
     "toLesson": "Revoir la leçon",
     "markReviewed": "Marquer comme revue"
+  },
+  "nav": {
+    "label": "Navigation principale",
+    "skip": "Aller au contenu",
+    "dashboard": "Tableau de bord",
+    "settings": "Paramètres",
+    "privacy": "Confidentialité",
+    "legal": "Mentions légales"
+  },
+  "acct": {
+    "profile": "Profil",
+    "language": "Langue",
+    "timezone": "Fuseau horaire",
+    "saved": "Enregistré.",
+    "export": "Exporter mes données",
+    "exportHint": "Archive ZIP de toutes vos données et de vos fichiers d'origine, disponible 24 heures.",
+    "exportNow": "Préparer un export",
+    "download": "Télécharger",
+    "expired": "Expiré",
+    "delete": "Supprimer mon compte",
+    "deleteHint": "Votre compte sera supprimé définitivement après 30 jours. Vous pouvez annuler en vous reconnectant pendant ce délai.",
+    "deleteConfirm": "Supprimer votre compte ? Vous serez déconnecté de tous vos appareils.",
+    "deleteNow": "Supprimer le compte",
+    "consent": "En créant un compte, vous acceptez la",
+    "consentLink": "politique de confidentialité",
+    "errors": {
+      "WRONG_PASSWORD": "Mot de passe incorrect.",
+      "EXPORT_TOO_SOON": "Un export vient d'être préparé. Réessayez dans quelques minutes."
+    }
   }
 }

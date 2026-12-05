@@ -47,3 +47,18 @@ a { color: var(--pri); }
 
 .h3 { font-size: 16px; margin: 16px 0 4px; }
 .lesson section:first-child .h3 { margin-top: 0; }
+
+/* Navigation (spec §10.2). Wraps on small screens instead of scrolling the page sideways. */
+.topnav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--card); }
+.topnav .brand { font-weight: 700; color: var(--ink); text-decoration: none; }
+.topnav ul { display: flex; flex-wrap: wrap; gap: 4px 14px; list-style: none; margin: 0; padding: 0; }
+.topnav a { color: var(--ink); min-height: 32px; display: inline-flex; align-items: center; }
+.skip { position: absolute; inset-inline-start: 8px; top: -60px; padding: 8px 12px; background: var(--pri); color: var(--on-pri); border-radius: 8px; z-index: 10; }
+.skip:focus { top: 8px; }
+#content:focus { outline: none; }
+.foot { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; padding: 24px 16px; color: var(--mute); font-size: 14px; }
+.foot a { color: var(--mute); }
+.legal h2 { font-size: 18px; margin: 24px 0 8px; }
+.placeholder { background: color-mix(in srgb, var(--warn) 20%, transparent); padding: 0 4px; border-radius: 4px; }
+@media (max-width: 480px) { .card { padding: 16px; } h1 { font-size: 24px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

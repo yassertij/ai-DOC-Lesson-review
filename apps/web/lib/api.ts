@@ -4,6 +4,7 @@ export type Me = {
   full_name: string | null;
   role: "user" | "admin";
   preferred_language: string;
+  timezone: string;
   email_verified: boolean;
 };
 

@@ -13,3 +13,6 @@ graphify-out/
 next-env.d.ts
 *.db
 .storage/
+deploy/backups/
+deploy/backup.passphrase
+deploy/*.log

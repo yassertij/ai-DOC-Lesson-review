@@ -472,3 +472,17 @@ class UserNotification(Base):
     content: Mapped[str] = mapped_column(Text)
     scheduled_at: Mapped[datetime] = mapped_column(TS)
     status: Mapped[str] = mapped_column(String(16), default="pending")  # pending | read
+
+
+# ---------- Phase 8: account data (spec §8.9, §11.6) ----------
+
+class Export(Base):
+    __tablename__ = "exports"
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(UserFK(), index=True)
+    status: Mapped[str] = mapped_column(String(16), default="ready")  # ready | expired
+    file_key: Mapped[str | None] = mapped_column(String(64))
+    key_ref: Mapped[str | None] = mapped_column(Text)
+    file_size: Mapped[int] = mapped_column(Integer, default=0)
+    expires_at: Mapped[datetime] = mapped_column(TS)
+    created_at: Mapped[datetime] = mapped_column(TS, default=now)

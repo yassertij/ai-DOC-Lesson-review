@@ -52,6 +52,7 @@ export default function AuthForm({ kind }: { kind: Kind }) {
             autoComplete={newPw ? "new-password" : "current-password"} aria-describedby={newPw ? "pw-hint" : undefined} />
           {newPw && <p id="pw-hint" className="hint">{t.passwordHint}</p>}
         </>)}
+        {kind === "register" && <p className="hint">{messages(locale).acct.consent} <Link href={`/${locale}/privacy`}>{messages(locale).acct.consentLink}</Link>.</p>}
         <button type="submit" disabled={busy}>{kind === "forgot" ? t.sendLink : kind === "reset" ? t.save : title}</button>
         {msg && <p role="status" className={`msg ${msg.ok ? "ok" : "err"}`}>{msg.text}</p>}
       </form>

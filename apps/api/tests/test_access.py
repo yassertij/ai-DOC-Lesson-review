@@ -22,6 +22,11 @@ PRIVATE = [
     ("get", "/api/v1/auth/sessions"),
     ("delete", "/api/v1/auth/sessions/{session_id}"),
     ("get", "/api/v1/auth/me"),
+    ("patch", "/api/v1/account"),
+    ("delete", "/api/v1/account"),
+    ("post", "/api/v1/account/exports"),
+    ("get", "/api/v1/account/exports"),
+    ("get", "/api/v1/account/exports/{export_id}"),
     ("get", "/api/v1/admin/users"),
     ("post", "/api/v1/documents"),
     ("get", "/api/v1/documents"),
@@ -105,7 +110,7 @@ PUBLIC = {"/api/v1/health", "/api/v1/docs", "/api/v1/openapi.json", "/docs/oauth
     f"/api/v1/auth/{p}" for p in
     ("register", "verify-email", "login", "forgot-password", "reset-password")}
 IDS = ("session_id", "doc_id", "folder_id", "provider_id", "conversation_id", "course_id", "lesson_id",
-       "exercise_id", "assessment_id", "card_id", "plan_id", "study_session_id", "notification_id", "mistake_id")
+       "exercise_id", "assessment_id", "card_id", "plan_id", "study_session_id", "notification_id", "mistake_id", "export_id")
 KEY = "sk-test-SECRET-access-0000"
 
 
@@ -143,6 +148,7 @@ def bob_world(bob) -> dict[str, str]:
     sid = bob.get("/api/v1/auth/sessions").json()[0]["id"]
     pid = bob.post("/api/v1/ai/providers", json={"provider": "openai", "api_key": KEY}).json()["id"]
     card = bob.post("/api/v1/flashcards", json={"question": "Bob Q", "answer": "Bob A"}).json()
+    export = bob.post("/api/v1/account/exports").json()
     with SessionLocal() as db:
         uid = db.scalar(select(User.id).where(User.email == "bob@example.com"))
         conv = Conversation(user_id=uid, title="Bob chat")
@@ -175,7 +181,7 @@ def bob_world(bob) -> dict[str, str]:
                 "conversation_id": str(conv.id), "course_id": str(co.id), "lesson_id": str(les.id),
                 "exercise_id": str(ex.id), "assessment_id": str(a.id), "card_id": card["id"],
                 "plan_id": str(plan.id), "study_session_id": str(st.id), "notification_id": str(n.id),
-                "mistake_id": str(mi.id)}
+                "mistake_id": str(mi.id), "export_id": export["id"]}
 
 
 BODIES = {
@@ -206,6 +212,7 @@ def test_cannot_touch_other_users_objects(alice, bob):
     assert bob.get(f"/api/v1/study-plans/{ids['plan_id']}").json()["sessions"][0]["status"] == "planned"
     assert bob.get("/api/v1/mistakes").json()[0]["status"] == "open"
     assert len(bob.get("/api/v1/flashcards").json()) == 1
+    assert bob.get(f"/api/v1/account/exports/{ids['export_id']}").status_code == 200
 
 
 def test_other_users_ids_in_bodies_and_queries(alice, bob):
@@ -235,7 +242,8 @@ def test_revision_lists_are_own_only(alice, bob):
     bob_world(bob)
     for url in ("/api/v1/flashcards", "/api/v1/flashcards/due", "/api/v1/study-plans", "/api/v1/mistakes",
                 "/api/v1/notifications", "/api/v1/progress/weak-topics", "/api/v1/assessments",
-                "/api/v1/exercises", "/api/v1/courses", "/api/v1/conversations"):
+                "/api/v1/exercises", "/api/v1/courses", "/api/v1/conversations",
+                "/api/v1/account/exports"):
         body = alice.get(url).json()
         assert body in ([], {"items": []}) or body.get("items") == [], (url, body)
     assert alice.get("/api/v1/ai/providers").json()["configured"] == []

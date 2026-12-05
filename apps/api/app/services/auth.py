@@ -56,7 +56,9 @@ def verify_email(db: Session, raw: str) -> None:
 
 
 def login(db: Session, email: str, password: str) -> str:
-    user = db.scalar(select(User).where(User.email == email.lower(), User.deleted_at.is_(None)))
+    user = db.scalar(select(User).where(User.email == email.lower()))
+    if user and user.deleted_at and aware(user.deleted_at) + timedelta(days=30) <= now():
+        user = None  # past the grace period: waiting for the purge job
     if not user:
         verify_password(DUMMY_HASH, password)
         raise AuthError(401, "Invalid credentials")
@@ -70,6 +72,7 @@ def login(db: Session, email: str, password: str) -> str:
         db.commit()
         raise AuthError(401, "Invalid credentials")
     user.failed_logins, user.locked_until = 0, None
+    user.deleted_at = None  # signing in during the grace period cancels the deletion (spec §8.9)
     raw, h = new_token()
     t = now()
     db.add(UserSession(user_id=user.id, token_hash=h, created_at=t, last_seen_at=t, rotated_at=t,

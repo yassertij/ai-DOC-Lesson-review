@@ -318,5 +318,34 @@
     "expected": "Expected",
     "toLesson": "Back to the lesson",
     "markReviewed": "Mark as reviewed"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "skip": "Skip to content",
+    "dashboard": "Dashboard",
+    "settings": "Settings",
+    "privacy": "Privacy",
+    "legal": "Legal notice"
+  },
+  "acct": {
+    "profile": "Profile",
+    "language": "Language",
+    "timezone": "Time zone",
+    "saved": "Saved.",
+    "export": "Export my data",
+    "exportHint": "ZIP archive of all your data and original files, available for 24 hours.",
+    "exportNow": "Prepare an export",
+    "download": "Download",
+    "expired": "Expired",
+    "delete": "Delete my account",
+    "deleteHint": "Your account will be permanently deleted after 30 days. Sign in again during that time to cancel.",
+    "deleteConfirm": "Delete your account? You will be signed out of every device.",
+    "deleteNow": "Delete account",
+    "consent": "By creating an account you accept the",
+    "consentLink": "privacy policy",
+    "errors": {
+      "WRONG_PASSWORD": "Wrong password.",
+      "EXPORT_TOO_SOON": "An export was just prepared. Try again in a few minutes."
+    }
   }
 }

@@ -45,9 +45,36 @@ class Settings(BaseSettings):
     rag_history_messages: int = 6
     summary_group_words: int = 3000
 
+    # Outgoing mail in production (STARTTLS required)
+    smtp_host: str = ""
+    smtp_port: int = 587
+    smtp_user: str = ""
+    smtp_password: str = ""
+    mail_from: str = "DOCUAI <no-reply@localhost>"
+
     @property
     def is_dev(self) -> bool:
         return self.env in ("development", "test")
 
 
+def check_production(s: Settings) -> None:
+    """Refuse to start a public instance with unsafe settings."""
+    import base64
+    if s.is_dev:
+        return
+    problems = []
+    try:
+        if len(base64.b64decode(s.master_key, validate=True)) != 32:
+            problems.append("MASTER_KEY must be 32 bytes, base64")
+    except ValueError:
+        problems.append("MASTER_KEY must be 32 bytes, base64")
+    if not s.frontend_origin.startswith("https://"):
+        problems.append("FRONTEND_ORIGIN must be https://")
+    if s.database_url.startswith("sqlite"):
+        problems.append("DATABASE_URL must point to PostgreSQL")
+    if problems:
+        raise RuntimeError("Unsafe production settings: " + "; ".join(problems))
+
+
 settings = Settings()
+check_production(settings)
